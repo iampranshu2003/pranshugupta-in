@@ -68,9 +68,9 @@ A personal website at **https://pranshugupta.in** that is:
 - [x] `.env.local` created locally, site reads `now_status` successfully
 - [x] Vercel project created, env vars added (Production, Preview, Development), redeployed, works on `pranshugupta-in.vercel.app`
 - [x] Domain added in Vercel, GoDaddy DNS switched from GitHub Pages to Vercel
-- [ ] **Verify:** Vercel Function Region set to **Mumbai (bom1)** (Settings → Functions)
-- [ ] **Verify:** GRANT SQL also appended to `supabase/migrations/0001_init.sql`
-- [ ] **Verify:** both domains show a blue check in Vercel → Domains and https://pranshugupta.in loads
+- [x] GRANT SQL present in `supabase/migrations/0001_init.sql` (verified)
+- [x] Domain live — `https://www.pranshugupta.in` loads and serves the app (apex 308-redirects to www)
+- [ ] **Verify:** Vercel Function Region set to **Mumbai (bom1)** (Settings → Functions) — still unconfirmed
 - [ ] Optional cleanup: old GitHub Pages repo (probably named `iampranshu2003.github.io`) — remove custom domain / disable Pages / archive. Not urgent; DNS no longer points to GitHub.
 
 ### Phase 1 — Static portfolio: 🟢 MOSTLY DONE
@@ -84,20 +84,20 @@ A personal website at **https://pranshugupta.in** that is:
   - `components/contact-links.tsx` — the Email/GitHub button pair, used on home + about.
   - `components/coming-soon.tsx` — reusable placeholder panel (matches design tokens + `.shade` motion).
 - **Pages that no longer 404:** `/about` (real content — intro, skills grid, contact), `/lab` and `/writing` (clean "coming soon" placeholders).
-- **Email fixed:** placeholder `you@example.com` replaced with `pranshu.gupta@primeos.in` (now lives in `lib/site.ts`).
+- **Contact centralized** in `lib/site.ts` — public email is `pranshugupta.dev@gmail.com`, plus GitHub / LinkedIn / Medium / X links (the old `you@example.com` placeholder is long gone).
 - Each page exports `metadata` (per-page `<title>` + description) for SEO.
 - Remaining Phase 1 polish (optional): project **detail** pages (`/projects/[slug]`), copy/spacing tweaks, local screenshot check in light + dark + phone view. Then commit + push.
 
-### Phase 2 — Make it data-driven: 🟡 IN PROGRESS (code done, wiring pending)
+### Phase 2 — Make it data-driven: ✅ DONE (live end-to-end)
 
-- [x] `/now` page added — reads `now_status` via `getNowStatus()` (tag `"now"`), shows mood emoji + the QuickSettings panel. `Now` added to the nav.
+- [x] `/now` page — reads `now_status` via `getNowStatus()` (tag `"now"`), shows mood emoji + the QuickSettings panel. `Now` added to the nav.
 - [x] `app/api/revalidate/route.ts` — POST endpoint, secret-protected:
   - Auth via `x-revalidate-secret: <secret>` **or** `Authorization: Bearer <secret>`, constant-time compared to `REVALIDATE_SECRET`.
   - Tag resolution: `?tag=<tag>` (manual/testing) wins; else maps Supabase webhook body `table` → cache tag via `TABLE_TAGS`. Calls `revalidateTag(tag, profile)` using `TAG_PROFILES`.
-  - Tested locally: no/wrong secret → 401, valid + tag → 200, webhook body (`table: now_status`) → revalidates `now`, no tag → 400.
-- [x] `REVALIDATE_SECRET` generated and added to local `.env.local`.
-- [ ] **TODO (you):** add `REVALIDATE_SECRET` to **Vercel** env (all environments, server-only — NO `NEXT_PUBLIC_` prefix), then Redeploy.
-- [ ] **TODO (you):** create a **Supabase Database Webhook** on `now_status` (insert/update) → POST to `https://www.pranshugupta.in/api/revalidate` with header `x-revalidate-secret: <same secret>`. (Add webhooks for `projects`/`logs`/`articles` later as those readers land.)
+- [x] `REVALIDATE_SECRET` in local `.env.local` **and** in Vercel env (all 3 environments, Secret type, no `NEXT_PUBLIC_`). Verified in production: valid secret → 200, wrong secret → 401.
+- [x] **Supabase Database Webhook live** on `now_status` (insert + update) → POST `https://www.pranshugupta.in/api/revalidate`, header `x-revalidate-secret`. Confirmed working: changing `location_city` to `Delhi` via SQL propagated to the live site within seconds.
+- Note: `now` cache is `cacheLife("minutes")`, so even without the webhook the site refreshes within ~1 min; the webhook just makes it instant.
+- [ ] Later: add the same webhook for `projects`/`logs`/`articles` tables as those readers land (same URL + header, just pick the table).
 
 ### Phase 4 — Lab / workbench: 🟡 STARTED
 
@@ -145,9 +145,12 @@ pranshugupta-in/
     site.ts             # name/email/github/nav/year — single source of truth
   supabase/
     migrations/
-      0001_init.sql
+      0001_init.sql                 # schema + RLS + GRANTs + seed (already run)
+      0002_projects_stack_seed.sql  # projects.stack column + seed 3 projects (already run)
   .env.local            # NOT committed
 ```
+
+> Migration files are a **record** of SQL already run in the Supabase SQL Editor. There is no automated migration runner — new SQL is pasted into the dashboard by hand (see gotcha #4). The schema can only be written by the owner (RLS), so an LLM cannot apply it directly — it must hand the SQL to Pranshu to run.
 
 ### Environment variables
 
@@ -316,6 +319,8 @@ grant insert, update, delete on now_status, projects, logs, articles to authenti
 grant execute on function public.is_owner() to anon, authenticated;
 ```
 
+**Later migration — `0002_projects_stack_seed.sql` (already run):** `alter table projects add column if not exists stack text[] not null default '{}';` plus an upsert seeding `skinveda`, `protein-tracker`, `pranshugupta-in` (all `published = true`). So the live `projects` table = schema above **+ a `stack text[]` column**.
+
 **Rule for future tables:** every new table needs (1) `enable row level security`, (2) a public-read policy and an owner-write policy, and (3) explicit GRANTs like above.
 
 ---
@@ -352,11 +357,9 @@ export async function getNowStatus() {
 
 The `"now"` cache tag is what the Phase 2 revalidate route will invalidate when the phone updates status.
 
-### Phase 1 Step 1 code (provided, not yet confirmed applied)
+> ⚠️ **The repo is the source of truth for code.** The snippets below are the stable, load-bearing files worth having inline. For everything else, see the **Code map** at the end of this section and read the actual files — they've evolved past the original "Step 1" drafts.
 
-Requires: `npm install lucide-react`
-
-#### `app/globals.css`
+### `app/globals.css` (design tokens — current)
 
 ```css
 @import "tailwindcss";
@@ -433,7 +436,7 @@ const serif = Literata({ subsets: ["latin"], variable: "--font-literata" });
 export const metadata: Metadata = {
   title: "Pranshu Gupta",
   description:
-    "Android developer learning machine learning. Projects, writing, and what I'm working on right now.",
+    "Android & Multiplatform developer (Kotlin, Jetpack Compose, KMP). SDE 1 at Primebook, Delhi. Projects, writing, and what I'm working on right now.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -445,37 +448,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-#### `lib/projects.ts`
+### `lib/projects.ts` (reads from Supabase — current)
 
 ```ts
+import { cacheLife, cacheTag } from "next/cache";
+import { supabase } from "@/lib/supabase";
+
+export type ProjectStatus = "building" | "paused" | "shipped" | "archived";
+
 export type Project = {
   slug: string;
   title: string;
-  summary: string;
-  status: "Building" | "Shipped" | "Paused";
+  summary: string | null;
+  status: ProjectStatus;
+  github_repo: string | null;   // "owner/repo" — rendered as github.com/<repo>
+  cover_url: string | null;
   stack: string[];
-  link?: string;
+  featured: boolean;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "protein-tracker",
-    title: "Protein tracker",
-    summary:
-      "A free Android app that estimates protein from a photo of your meal or a scan of its label, with the model running on the phone.",
-    status: "Building",
-    stack: ["Kotlin", "Jetpack Compose", "On-device ML"],
-  },
-  {
-    slug: "pranshugupta-in",
-    title: "This website",
-    summary:
-      "My portfolio and lab notebook. I update it from an Android app I'm building alongside it.",
-    status: "Building",
-    stack: ["Next.js", "Supabase", "Kotlin"],
-    link: "https://github.com/iampranshu2003/pranshugupta-in",
-  },
-];
+// getProjects() — list, newest first (order by created_at desc)
+// getProject(slug) — single project, or null
+// Both: "use cache" + cacheLife("hours") + cacheTag("projects").
+// RLS public-read only returns rows with published = true.
 ```
 
 #### `components/quick-settings.tsx`
@@ -532,89 +527,24 @@ export function QuickSettings({ now }: { now: Now }) {
 }
 ```
 
-#### `app/page.tsx`
+### Code map (read the actual files for full content)
 
-(Replace `you@example.com` with my real email.)
+**Pages (`app/`)** — every page uses the shared `SiteHeader` / `SiteFooter` and the container `mx-auto max-w-3xl px-5 pb-24 pt-6 sm:pt-10`. Each exports `metadata` for SEO.
 
-```tsx
-import Link from "next/link";
-import { getNowStatus } from "@/lib/now";
-import { projects } from "@/lib/projects";
-import { QuickSettings } from "@/components/quick-settings";
+| File | What it does |
+|---|---|
+| `app/layout.tsx` | Root layout. Loads Figtree + Literata fonts, sets base `metadata`. |
+| `app/globals.css` | Tailwind v4 + design tokens (see snippet above). |
+| `app/page.tsx` | **Home.** `const [now, projects] = await Promise.all([getNowStatus(), getProjects()])`. Renders `SiteHeader`, `QuickSettings`, hero (name + system-app tagline + `ContactLinks`), and the projects list (status badge `capitalize`, title links to `github.com/<github_repo>` when present), then `SiteFooter`. |
+| `app/about/page.tsx` | **About.** Intro (SDE 1 @ Primebook, system apps for PrimeOS), a focal **"Now at Primebook"** panel of icon-tiles (Printing / Platform security / System UI / Input & accessibility), an Experience timeline, grouped skill chips, Education, "Beyond work", and `ContactLinks`. Data is in local `const` arrays at the top of the file. |
+| `app/now/page.tsx` | **Now.** `getNowStatus()` → heading + mood emoji + `QuickSettings` panel. |
+| `app/writing/page.tsx` | **Writing.** Maps `articles` from `lib/articles.ts` → list (title links to Medium, date, excerpt, tag chips) + "Read more on Medium". |
+| `app/lab/page.tsx` | **Lab.** `ComingSoon` placeholder describing the planned per-project timelines. |
+| `app/api/revalidate/route.ts` | POST endpoint (see Phase 2). `TABLE_TAGS` (table→tag), `TAG_PROFILES` (tag→cacheLife), constant-time secret check, `revalidateTag(tag, profile)`. |
 
-export default async function Home() {
-  const now = await getNowStatus();
+**Components (`components/`)** — `site-header.tsx` (client, active nav via `usePathname`), `site-footer.tsx`, `contact-links.tsx` (Email + GitHub + LinkedIn + Blog, from `lib/site.ts`), `coming-soon.tsx`, `quick-settings.tsx` (snippet above).
 
-  return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-6 sm:pt-10">
-      <header className="flex items-center justify-between">
-        <Link href="/" className="font-semibold">
-          Pranshu Gupta
-        </Link>
-        <nav className="flex gap-5 text-sm text-ink-muted">
-          <Link href="/lab" className="hover:text-ink">Lab</Link>
-          <Link href="/writing" className="hover:text-ink">Writing</Link>
-          <Link href="/about" className="hover:text-ink">About</Link>
-        </nav>
-      </header>
-
-      <div className="mt-8">
-        <QuickSettings now={now} />
-      </div>
-
-      <section className="mt-16">
-        <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-          Pranshu Gupta
-        </h1>
-        <p className="mt-5 max-w-xl text-lg text-ink-muted">
-          Android developer at PrimeOS. I&apos;m learning machine learning by putting models
-          inside the apps I build.
-        </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href="mailto:you@example.com"
-            className="rounded-full bg-primary px-5 py-2.5 font-medium text-on-primary"
-          >
-            Email me
-          </a>
-          <a
-            href="https://github.com/iampranshu2003"
-            className="rounded-full border border-outline px-5 py-2.5 font-medium hover:bg-panel"
-          >
-            GitHub
-          </a>
-        </div>
-      </section>
-
-      <section className="mt-20" aria-labelledby="projects">
-        <h2 id="projects" className="text-xl font-semibold">Projects</h2>
-        <ul className="mt-6 divide-y divide-outline border-y border-outline">
-          {projects.map((p) => (
-            <li key={p.slug} className="py-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-lg font-medium">
-                  {p.link ? (
-                    <a href={p.link} className="hover:text-primary">{p.title}</a>
-                  ) : (
-                    p.title
-                  )}
-                </h3>
-                <span className="shrink-0 rounded-full bg-tile px-3 py-1 text-xs">{p.status}</span>
-              </div>
-              <p className="mt-2 max-w-prose text-ink-muted">{p.summary}</p>
-              <p className="mt-3 text-sm text-ink-muted">{p.stack.join(", ")}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <footer className="mt-24 text-sm text-ink-muted">
-        © 2026 Pranshu Gupta
-      </footer>
-    </div>
-  );
-}
-```
+**Lib (`lib/`)** — `supabase.ts` + `now.ts` (snippets above), `projects.ts` (Supabase, snippet above), `articles.ts` (static Medium list), `site.ts` (name/role/email/all social links/nav/copyright year — **single source of truth for contact + nav**).
 
 ---
 
@@ -660,13 +590,11 @@ export default async function Home() {
 
 ## 10. Roadmap
 
-### Phase 1 — Static portfolio (in progress)
-Home page (section 7), About page (PrimeOS work, skills, contact), project detail pages, `/lab` and `/writing` placeholders, copy/spacing polish. Ship it on the domain early.
+### Phase 1 — Static portfolio ✅ DONE
+Home, About, `/lab`, `/writing`, `/now`, shared components. Live on the domain.
 
-### Phase 2 — Make it data-driven
-- `/now` page reading `now_status`.
-- `app/api/revalidate/route.ts`: POST endpoint protected by `REVALIDATE_SECRET` (server-only env var) that calls `revalidateTag("now")` (and later tags like `"projects"`, `"logs"`, `"articles"`).
-- Supabase **Database Webhook** on insert/update of relevant tables → calls the revalidate endpoint with the secret.
+### Phase 2 — Make it data-driven ✅ DONE
+`/now` page, `/api/revalidate` endpoint, and the Supabase webhook are all live (see section 4).
 
 ### Phase 3 — Android app MVP (Kotlin + Compose + supabase-kt)
 - Separate project at `~/dev/pranshugupta-app`.
@@ -691,13 +619,22 @@ Home page (section 7), About page (PrimeOS work, skills, contact), project detai
 
 ---
 
-## 11. Immediate next steps
+## 11. Where things stand & what's next
 
-1. ✅ Phase 1 Step 1 code applied + verified (tsc + eslint clean). Shared components extracted, email fixed, `/about` `/lab` `/writing` pages added.
-2. **Run locally** (`npm run dev`) and eyeball all 4 routes in light + dark + phone view; tweak copy/spacing.
-3. `git add . && git commit -m "feat: about/lab/writing pages + shared layout components" && git push` → Vercel auto-deploys.
-4. Confirm the leftover Phase 0 checks (bom1 region, GRANTs in migration file, domain blue checks).
-5. Continue Phase 1 (optional polish): project detail pages at `/projects/[slug]`.
-6. Then move to **Phase 2** (data-driven `/now` page + `/api/revalidate` route + Supabase DB webhook).
+**Done & live:** Phase 0 (setup), Phase 1 (portfolio: home, about, now, lab, writing + shared components), Phase 2 (`/now`, `/api/revalidate`, Supabase webhook — all live end-to-end). Phase 4 started (projects now read from Supabase).
 
-> Note: section 7 shows the *original* Step-1 code. The home page has since been refactored to use the shared components in `components/` and `lib/site.ts` (see section 4). Treat section 4's component list as the current structure.
+**Last commit on `main`:** `b416740` — "move projects to Supabase (Phase 4)". Working tree had only this handoff doc uncommitted at handoff time.
+
+**Immediate next steps (continue Phase 4 — Lab/workbench):**
+
+1. **Project detail pages `/projects/[slug]`** — use `getProject(slug)` (already in `lib/projects.ts`). Link project titles on the home list to these pages. Add `generateMetadata`.
+2. **`/lab` for real** — replace the ComingSoon placeholder with the project list + recent activity (from the `logs` table).
+3. **Log timeline** — read `logs` (per `project_id`, newest first). Render `type` note/image/diagram/metric/milestone: markdown body, images from the `media` Storage bucket, Mermaid diagrams, metric values. Add a `getLogs(projectId)` reader (`cacheTag("logs")`, `cacheLife("hours")`) and a `logs` Supabase webhook.
+4. **GitHub commits** — fetch recent commits per project `github_repo` from the GitHub API (cached).
+5. **Metric charts** — Recharts from `logs.metrics_json`; GitHub-style activity heatmap on home.
+
+**Workflow reminders for the next LLM:**
+- The whole app reads Supabase with the **publishable key**; writes are owner-only via RLS. An LLM **cannot** change DB data or schema directly — generate the SQL and hand it to Pranshu to run in the Supabase SQL Editor (then revalidate the relevant tag, or rely on cacheLife / a webhook).
+- After any `cacheTag`/`cacheLife` change, keep `TAG_PROFILES` in `app/api/revalidate/route.ts` in sync (gotcha #9).
+- `git push` to `main` auto-deploys on Vercel. Verify builds with `npm run build` (it fetches live Supabase data at build time, so DB seed must exist first).
+- `REVALIDATE_SECRET` lives in `.env.local` + Vercel env only — never in the repo or any committed doc.
