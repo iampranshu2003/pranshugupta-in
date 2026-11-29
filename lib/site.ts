@@ -16,6 +16,7 @@ export const site = {
   // `new Date()` on the server (see PROJECT_CONTEXT gotcha #2).
   copyrightYear: 2026,
   nav: [
+    { href: "/now", label: "Now" },
     { href: "/lab", label: "Lab" },
     { href: "/writing", label: "Writing" },
     { href: "/about", label: "About" },

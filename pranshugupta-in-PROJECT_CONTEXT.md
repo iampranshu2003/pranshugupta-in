@@ -88,7 +88,18 @@ A personal website at **https://pranshugupta.in** that is:
 - Each page exports `metadata` (per-page `<title>` + description) for SEO.
 - Remaining Phase 1 polish (optional): project **detail** pages (`/projects/[slug]`), copy/spacing tweaks, local screenshot check in light + dark + phone view. Then commit + push.
 
-### Phases 2–6: ⏳ NOT STARTED (see roadmap, section 10)
+### Phase 2 — Make it data-driven: 🟡 IN PROGRESS (code done, wiring pending)
+
+- [x] `/now` page added — reads `now_status` via `getNowStatus()` (tag `"now"`), shows mood emoji + the QuickSettings panel. `Now` added to the nav.
+- [x] `app/api/revalidate/route.ts` — POST endpoint, secret-protected:
+  - Auth via `x-revalidate-secret: <secret>` **or** `Authorization: Bearer <secret>`, constant-time compared to `REVALIDATE_SECRET`.
+  - Tag resolution: `?tag=<tag>` (manual/testing) wins; else maps Supabase webhook body `table` → cache tag via `TABLE_TAGS`. Calls `revalidateTag(tag, profile)` using `TAG_PROFILES`.
+  - Tested locally: no/wrong secret → 401, valid + tag → 200, webhook body (`table: now_status`) → revalidates `now`, no tag → 400.
+- [x] `REVALIDATE_SECRET` generated and added to local `.env.local`.
+- [ ] **TODO (you):** add `REVALIDATE_SECRET` to **Vercel** env (all environments, server-only — NO `NEXT_PUBLIC_` prefix), then Redeploy.
+- [ ] **TODO (you):** create a **Supabase Database Webhook** on `now_status` (insert/update) → POST to `https://www.pranshugupta.in/api/revalidate` with header `x-revalidate-secret: <same secret>`. (Add webhooks for `projects`/`logs`/`articles` later as those readers land.)
+
+### Phases 3–6: ⏳ NOT STARTED (see roadmap, section 10)
 
 ---
 
@@ -111,8 +122,8 @@ pranshugupta-in/
     about/page.tsx      # ✅ real content
     lab/page.tsx        # ✅ coming-soon placeholder
     writing/page.tsx    # ✅ lists Medium articles (links out)
-    now/                # later (Phase 2)
-    api/revalidate/     # later (Phase 2)
+    now/page.tsx        # ✅ full "now" page (reads now_status)
+    api/revalidate/route.ts  # ✅ secret-protected cache-bust endpoint
   components/
     quick-settings.tsx  # the live "now" panel
     site-header.tsx     # shared nav (client, active-link aware)
@@ -142,7 +153,7 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
 
 - The publishable (formerly "anon") key is safe to expose because RLS protects the data.
 - **Never** use the secret / service_role key in the website or the Android app.
-- Phase 2 will add `REVALIDATE_SECRET` (server-only, no `NEXT_PUBLIC_` prefix).
+- `REVALIDATE_SECRET` (server-only, **no** `NEXT_PUBLIC_` prefix) — added to local `.env.local`. Still needs adding to Vercel env + used as the `x-revalidate-secret` header in the Supabase webhook. Regenerate with `openssl rand -hex 32` if ever leaked.
 
 ### Supabase
 
@@ -636,6 +647,7 @@ export default async function Home() {
 6. **No `src/` folder** in this project — paths are `app/...`, `lib/...`, `components/...`. The `@/` alias points at the project root.
 7. Supabase free projects can pause after a period of inactivity; regular updates and site traffic should keep it active.
 8. On Mac, don't write code in TextEdit (smart quotes break code).
+9. **`revalidateTag` takes TWO args under Cache Components (Next 16):** `revalidateTag(tag, profile)` where `profile` is the cacheLife name (e.g. `"minutes"`) and must match the reader's `cacheLife(...)`. One-arg `revalidateTag("now")` fails type-check. See `TAG_PROFILES` in `app/api/revalidate/route.ts`.
 
 ---
 
