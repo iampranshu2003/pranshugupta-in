@@ -1,36 +1,49 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { supabase } from "@/lib/supabase";
+
+export type ProjectStatus = "building" | "paused" | "shipped" | "archived";
+
 export type Project = {
   slug: string;
   title: string;
-  summary: string;
-  status: "Building" | "Shipped" | "Paused";
+  summary: string | null;
+  status: ProjectStatus;
+  github_repo: string | null;
+  cover_url: string | null;
   stack: string[];
-  link?: string;
+  featured: boolean;
 };
 
-export const projects: Project[] = [
-  {
-    slug: "skinveda",
-    title: "SkinVeda",
-    summary:
-      "A native Android AI app that uses CameraX and computer vision to analyze skin conditions and suggest personalized Ayurvedic skincare through an AI chatbot, with scheduling and timelapse progress tracking.",
-    status: "Building",
-    stack: ["Kotlin", "CameraX", "Computer Vision", "Firebase"],
-  },
-  {
-    slug: "protein-tracker",
-    title: "Protein tracker",
-    summary:
-      "A free Android app that estimates protein from a photo of your meal or a scan of its label, with the model running on the phone.",
-    status: "Building",
-    stack: ["Kotlin", "Jetpack Compose", "On-device ML"],
-  },
-  {
-    slug: "pranshugupta-in",
-    title: "This website",
-    summary:
-      "My portfolio and lab notebook. I update it from an Android app I'm building alongside it.",
-    status: "Building",
-    stack: ["Next.js", "Supabase", "Kotlin"],
-    link: "https://github.com/iampranshu2003/pranshugupta-in",
-  },
-];
+const COLUMNS =
+  "slug, title, summary, status, github_repo, cover_url, stack, featured";
+
+// Reads published projects from Supabase. The `"projects"` cache tag is busted
+// by /api/revalidate (e.g. a Supabase webhook on the projects table).
+export async function getProjects(): Promise<Project[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("projects");
+
+  const { data, error } = await supabase
+    .from("projects")
+    .select(COLUMNS)
+    .order("created_at", { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Project[];
+}
+
+export async function getProject(slug: string): Promise<Project | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("projects");
+
+  const { data, error } = await supabase
+    .from("projects")
+    .select(COLUMNS)
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return (data as Project | null) ?? null;
+}

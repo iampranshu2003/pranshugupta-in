@@ -99,7 +99,14 @@ A personal website at **https://pranshugupta.in** that is:
 - [ ] **TODO (you):** add `REVALIDATE_SECRET` to **Vercel** env (all environments, server-only — NO `NEXT_PUBLIC_` prefix), then Redeploy.
 - [ ] **TODO (you):** create a **Supabase Database Webhook** on `now_status` (insert/update) → POST to `https://www.pranshugupta.in/api/revalidate` with header `x-revalidate-secret: <same secret>`. (Add webhooks for `projects`/`logs`/`articles` later as those readers land.)
 
-### Phases 3–6: ⏳ NOT STARTED (see roadmap, section 10)
+### Phase 4 — Lab / workbench: 🟡 STARTED
+
+- [x] Projects moved from static array to **Supabase `projects` table**. `lib/projects.ts` now exposes `getProjects()` and `getProject(slug)` (`"use cache"`, `cacheLife("hours")`, `cacheTag("projects")`). Home reads via `getProjects()`.
+- [x] Migration `0002_projects_stack_seed.sql` — adds `stack text[]` column + seeds/upserts the 3 projects (`published = true`). Run in Supabase SQL Editor.
+- [ ] Optional: add a Supabase webhook on the `projects` table → `/api/revalidate` (so edits show instantly; otherwise the `"projects"` cache refreshes within the "hours" window). Secret header same as the now webhook.
+- [ ] Next: project detail pages `/projects/[slug]` (uses `getProject`), then `logs` timeline, GitHub commits, metric charts.
+
+### Phases 3, 5, 6: ⏳ NOT STARTED (see roadmap, section 10)
 
 ---
 
@@ -133,7 +140,7 @@ pranshugupta-in/
   lib/
     supabase.ts
     now.ts
-    projects.ts         # static for now, moves to Supabase in Phase 4
+    projects.ts         # ✅ reads from Supabase (getProjects/getProject, tag "projects")
     articles.ts         # static Medium articles (from RSS), moves to Supabase in Phase 5
     site.ts             # name/email/github/nav/year — single source of truth
   supabase/
