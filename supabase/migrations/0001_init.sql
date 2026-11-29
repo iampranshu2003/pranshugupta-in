@@ -107,4 +107,14 @@ create policy "owner delete" on storage.objects for delete to authenticated
 
 -- ===== Seed =====
 insert into now_status (id, building, studying, location_city, mood_emoji)
-values (1, 'Protein tracker app (on-device ML)', 'Deep learning', 'Ghaziabad', '🛠️');
+values (1, 'Protein tracker app (on-device ML)', 'Deep learning', 'Delhi', '🛠️');
+
+-- ===== GRANTs (added after "permission denied for table now_status") =====
+-- New Supabase projects don't auto-grant SQL-created tables to anon/authenticated.
+-- GRANT = can the role touch the table at all; RLS = which rows.
+grant usage on schema public to anon, authenticated;
+
+grant select on now_status, projects, logs, articles to anon, authenticated;
+grant insert, update, delete on now_status, projects, logs, articles to authenticated;
+
+grant execute on function public.is_owner() to anon, authenticated;
