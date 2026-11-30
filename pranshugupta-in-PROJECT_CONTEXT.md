@@ -99,14 +99,33 @@ A personal website at **https://pranshugupta.in** that is:
 - Note: `now` cache is `cacheLife("minutes")`, so even without the webhook the site refreshes within ~1 min; the webhook just makes it instant.
 - [ ] Later: add the same webhook for `projects`/`logs`/`articles` tables as those readers land (same URL + header, just pick the table).
 
-### Phase 4 — Lab / workbench: 🟡 STARTED
+### Phase 3 — Android app MVP: ✅ DONE (APK built at `~/dev/pranshugupta-app`)
 
-- [x] Projects moved from static array to **Supabase `projects` table**. `lib/projects.ts` now exposes `getProjects()` and `getProject(slug)` (`"use cache"`, `cacheLife("hours")`, `cacheTag("projects")`). Home reads via `getProjects()`.
-- [x] Migration `0002_projects_stack_seed.sql` — adds `stack text[]` column + seeds/upserts the 3 projects (`published = true`). Run in Supabase SQL Editor.
-- [ ] Optional: add a Supabase webhook on the `projects` table → `/api/revalidate` (so edits show instantly; otherwise the `"projects"` cache refreshes within the "hours" window). Secret header same as the now webhook.
-- [ ] Next: project detail pages `/projects/[slug]` (uses `getProject`), then `logs` timeline, GitHub commits, metric charts.
+- [x] Separate Kotlin + Jetpack Compose + `supabase-kt` project created at `~/dev/pranshugupta-app` (`minSdk 26`, `compileSdk 36`, AGP 9).
+- [x] Reads `SUPABASE_URL` + `SUPABASE_PUBLISHABLE_KEY` from gitignored `local.properties` into `BuildConfig` (zero secret keys).
+- [x] Owner email/password login (`LoginScreen`), live "Now" editor (`NowScreen`), and "New Log" composer (`NewLogScreen` with project picker, log type chips, Markdown note, Android Photo Picker upload to `media` bucket, Mermaid diagram input, and `key=value` metrics parser).
+- [x] Verified with `./gradlew assembleDebug`.
 
-### Phases 3, 5, 6: ⏳ NOT STARTED (see roadmap, section 10)
+### Phase 4 — Lab / workbench: ✅ DONE (live)
+
+- [x] Projects read from Supabase `projects` table (`lib/projects.ts`, `getProjects()` + `getProject(slug)`). `0003_airsplit_project.sql` unpublished `skinveda` and added `airsplit`.
+- [x] Project detail pages `/projects/[slug]` (`generateStaticParams` + `<Suspense>` Partial Prerender + `generateMetadata`, status, stack chips, GitHub link, progress log timeline, recent GitHub commits, and Recharts ML metric charts).
+- [x] Real `/lab` page with 34-week GitHub-style `ActivityHeatmap`, live projects list, and recent logs feed (`lib/logs.ts`, `cacheTag("logs")`).
+- [x] `MermaidDiagram` client renderer (dynamic `mermaid` import, strict security, auto light/dark theme) + `getRecentCommits` (`lib/github.ts`, `cacheTag("commits")`).
+
+### Phase 5 — Writing (Website): ✅ DONE (live)
+
+- [x] `lib/markdown.ts` — server-side Markdown (`marked`) + Shiki dual-theme (`github-light`/`github-dark`) syntax highlighting + reading time estimator. Also wired into `LogEntryItem`.
+- [x] `lib/articles.ts` — Supabase `getPublishedArticles()` / `getArticle(slug)` (`cacheTag("articles")`) merged newest-first with the 10 Medium articles on `/writing`.
+- [x] Native article pages `/writing/[slug]` with `Literata` serif typography, tags, reading time, cover image, and Partial Prerender.
+- [x] Live RSS 2.0 feed at `/rss.xml`.
+
+### Phase 6 — Polish & extras: 🟢 WEBSITE DONE (Android extras optional)
+
+- [x] SEO: `app/robots.ts`, dynamic `app/sitemap.ts`, `metadataBase` + OpenGraph/Twitter tags + RSS alternate link in `app/layout.tsx`.
+- [x] Dynamic OpenGraph share card (`app/opengraph-image.tsx`).
+- [x] Vercel Analytics (`@vercel/analytics/next`) in `app/layout.tsx`.
+- [ ] Optional next: Android share-sheet target, Quick Settings tile, article editor tab in `pranshugupta-app`, and Python ML metric logger helper.
 
 ---
 
@@ -621,17 +640,12 @@ Home, About, `/lab`, `/writing`, `/now`, shared components. Live on the domain.
 
 ## 11. Where things stand & what's next
 
-**Done & live:** Phase 0 (setup), Phase 1 (portfolio: home, about, now, lab, writing + shared components), Phase 2 (`/now`, `/api/revalidate`, Supabase webhook — all live end-to-end). Phase 4 started (projects now read from Supabase).
+**Done & live:** Phase 0 (setup), Phase 1 (portfolio), Phase 2 (`/now`, `/api/revalidate`, webhook), Phase 3 (Android app MVP built at `~/dev/pranshugupta-app`), Phase 4 (`/projects/[slug]`, `/lab`, logs timeline, Mermaid, GitHub commits, Recharts metrics, activity heatmap), Phase 5 (native `/writing/[slug]`, Shiki + Literata, `/rss.xml`), Phase 6 website (SEO `robots.ts` / `sitemap.ts`, dynamic `opengraph-image.tsx`, Vercel Analytics).
 
-**Last commit on `main`:** `b416740` — "move projects to Supabase (Phase 4)". Working tree had only this handoff doc uncommitted at handoff time.
-
-**Immediate next steps (continue Phase 4 — Lab/workbench):**
-
-1. **Project detail pages `/projects/[slug]`** — use `getProject(slug)` (already in `lib/projects.ts`). Link project titles on the home list to these pages. Add `generateMetadata`.
-2. **`/lab` for real** — replace the ComingSoon placeholder with the project list + recent activity (from the `logs` table).
-3. **Log timeline** — read `logs` (per `project_id`, newest first). Render `type` note/image/diagram/metric/milestone: markdown body, images from the `media` Storage bucket, Mermaid diagrams, metric values. Add a `getLogs(projectId)` reader (`cacheTag("logs")`, `cacheLife("hours")`) and a `logs` Supabase webhook.
-4. **GitHub commits** — fetch recent commits per project `github_repo` from the GitHub API (cached).
-5. **Metric charts** — Recharts from `logs.metrics_json`; GitHub-style activity heatmap on home.
+**Optional next steps:**
+1. Add Supabase webhooks on `projects`, `logs`, and `articles` tables pointing to `https://www.pranshugupta.in/api/revalidate` (same `x-revalidate-secret` header as `now_status`).
+2. Install `~/dev/pranshugupta-app` APK on phone and post your first live Now update + AirSplit progress log.
+3. Optional Phase 6 extras: Article editor tab + Share-Sheet target + Quick Settings tile in `pranshugupta-app`, plus a tiny Python `log_metric()` helper for ML scripts.
 
 **Workflow reminders for the next LLM:**
 - The whole app reads Supabase with the **publishable key**; writes are owner-only via RLS. An LLM **cannot** change DB data or schema directly — generate the SQL and hand it to Pranshu to run in the Supabase SQL Editor (then revalidate the relevant tag, or rely on cacheLife / a webhook).
