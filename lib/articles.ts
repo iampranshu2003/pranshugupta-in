@@ -1,4 +1,7 @@
-export type Article = {
+import { cacheLife, cacheTag } from "next/cache";
+import { supabase } from "@/lib/supabase";
+
+export type MediumArticle = {
   title: string;
   date: string; // ISO yyyy-mm-dd (publication date on Medium)
   url: string;
@@ -6,10 +9,66 @@ export type Article = {
   tags: string[];
 };
 
+export type PublishedArticle = {
+  slug: string;
+  title: string;
+  excerpt: string | null;
+  body_md: string | null;
+  cover_url: string | null;
+  tags: string[];
+  published_at: string | null;
+  created_at: string;
+};
+
+export type WritingListItem = {
+  id: string;
+  kind: "native" | "medium";
+  title: string;
+  date: string;
+  href: string;
+  excerpt: string | null;
+  tags: string[];
+};
+
+const COLUMNS =
+  "slug, title, excerpt, body_md, cover_url, tags, published_at, created_at";
+
+// Reads published native articles from Supabase.
+// Cache tag `"articles"` matches TABLE_TAGS / TAG_PROFILES in app/api/revalidate/route.ts.
+export async function getPublishedArticles(): Promise<PublishedArticle[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("articles");
+
+  const { data, error } = await supabase
+    .from("articles")
+    .select(COLUMNS)
+    .order("published_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as PublishedArticle[];
+}
+
+export async function getArticle(
+  slug: string,
+): Promise<PublishedArticle | null> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("articles");
+
+  const { data, error } = await supabase
+    .from("articles")
+    .select(COLUMNS)
+    .eq("slug", slug)
+    .maybeSingle();
+
+  if (error) throw new Error(error.message);
+  return (data as PublishedArticle | null) ?? null;
+}
+
 // Articles published on Medium (@iampranshu2003), newest first.
-// Pulled from the Medium RSS feed. In Phase 5 these move to the `articles`
-// Supabase table and get native article pages; for now they link out to Medium.
-export const articles: Article[] = [
+export const mediumArticles: MediumArticle[] = [
   {
     title: "Kotlin Coroutines & Flow — Part 1",
     date: "2025-11-09",
@@ -93,3 +152,31 @@ export const articles: Article[] = [
     tags: ["Room", "Database"],
   },
 ];
+
+export async function getAllWritingItems(): Promise<WritingListItem[]> {
+  const native = await getPublishedArticles();
+
+  const nativeItems: WritingListItem[] = native.map((a) => ({
+    id: `native:${a.slug}`,
+    kind: "native",
+    title: a.title,
+    date: a.published_at ?? a.created_at,
+    href: `/writing/${a.slug}`,
+    excerpt: a.excerpt,
+    tags: a.tags,
+  }));
+
+  const mediumItems: WritingListItem[] = mediumArticles.map((a) => ({
+    id: `medium:${a.url}`,
+    kind: "medium",
+    title: a.title,
+    date: a.date,
+    href: a.url,
+    excerpt: a.excerpt,
+    tags: a.tags,
+  }));
+
+  return [...nativeItems, ...mediumItems].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
+  );
+}

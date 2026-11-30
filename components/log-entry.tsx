@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { LogEntry, LogType } from "@/lib/logs";
+import { renderMarkdown } from "@/lib/markdown";
 import { MermaidDiagram } from "@/components/mermaid-diagram";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", {
@@ -22,10 +23,11 @@ type Props = {
   project?: { slug: string; title: string } | null;
 };
 
-export function LogEntryItem({ log, project }: Props) {
+export async function LogEntryItem({ log, project }: Props) {
   const metricEntries = log.metrics_json
     ? Object.entries(log.metrics_json)
     : [];
+  const bodyHtml = log.body_md ? await renderMarkdown(log.body_md) : null;
 
   return (
     <li className="relative">
@@ -50,10 +52,11 @@ export function LogEntryItem({ log, project }: Props) {
         )}
       </div>
 
-      {log.body_md && (
-        <p className="mt-2 max-w-prose whitespace-pre-line leading-relaxed text-ink">
-          {log.body_md}
-        </p>
+      {bodyHtml && (
+        <div
+          className="prose-article mt-2 max-w-prose text-[0.95rem]"
+          dangerouslySetInnerHTML={{ __html: bodyHtml }}
+        />
       )}
 
       {log.image_url && (
