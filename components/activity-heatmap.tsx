@@ -18,7 +18,7 @@ type Cell = {
   count: number;
 };
 
-const WEEKS = 18;
+const WEEKS = 34;
 
 const istIsoFmt = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Kolkata",

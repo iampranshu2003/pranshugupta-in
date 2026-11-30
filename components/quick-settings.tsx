@@ -28,20 +28,25 @@ export function QuickSettings({ now }: { now: Now }) {
       className="shade rounded-[28px] bg-panel p-3 shadow-[0_8px_30px_-12px_rgba(27,30,36,0.25)] sm:p-4"
     >
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-        {tiles.map(({ label, value, Icon }) => (
-          <div
-            key={label}
-            className="flex items-center gap-3 rounded-[20px] bg-tile px-4 py-3"
-          >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-              <Icon size={18} aria-hidden />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs text-ink-muted">{label}</p>
-              <p className="truncate font-medium">{value}</p>
+        {tiles.map(({ label, value, Icon }, idx) => {
+          const spanFull = tiles.length % 2 === 1 && idx === tiles.length - 1;
+          return (
+            <div
+              key={label}
+              className={`flex items-center gap-3 rounded-[20px] bg-tile px-4 py-3 ${
+                spanFull ? "sm:col-span-2" : ""
+              }`}
+            >
+              <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
+                <Icon size={18} aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-xs text-ink-muted">{label}</p>
+                <p className="truncate font-medium">{value}</p>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
       <p className="mt-3 px-2 text-xs text-ink-muted">
         Updated {dateFmt.format(new Date(now.updated_at))} from my phone

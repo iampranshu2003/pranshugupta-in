@@ -136,17 +136,17 @@ async function ProjectDetail({ params }: Props) {
             {commits.map((c) => (
               <li
                 key={c.sha}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4"
+                className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
               >
                 <a
                   href={c.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium hover:text-primary"
+                  className="min-w-0 flex-1 font-medium hover:text-primary"
                 >
                   {c.message}
                 </a>
-                <div className="flex items-center gap-3 text-sm text-ink-muted">
+                <div className="flex shrink-0 items-center gap-3 text-sm text-ink-muted">
                   {c.date && (
                     <time dateTime={c.date}>
                       {commitDateFmt.format(new Date(c.date))}
