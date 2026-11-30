@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { LogEntry, LogType } from "@/lib/logs";
+import { MermaidDiagram } from "@/components/mermaid-diagram";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -67,11 +68,7 @@ export function LogEntryItem({ log, project }: Props) {
         </div>
       )}
 
-      {log.mermaid && (
-        <pre className="mt-3 overflow-x-auto rounded-[20px] border border-outline bg-panel p-4 text-xs leading-relaxed text-ink">
-          <code>{log.mermaid}</code>
-        </pre>
-      )}
+      {log.mermaid && <MermaidDiagram chart={log.mermaid} />}
 
       {metricEntries.length > 0 && (
         <dl className="mt-3 flex flex-wrap gap-2">

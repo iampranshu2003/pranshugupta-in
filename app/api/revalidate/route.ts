@@ -19,6 +19,7 @@ const TAG_PROFILES: Record<string, string> = {
   projects: "hours",
   logs: "hours",
   articles: "hours",
+  commits: "hours",
 };
 
 function constantTimeEqual(a: string, b: string): boolean {

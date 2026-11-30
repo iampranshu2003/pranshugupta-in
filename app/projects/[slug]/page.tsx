@@ -4,9 +4,17 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { getProject, getProjects } from "@/lib/projects";
 import { getLogsForProject } from "@/lib/logs";
+import { getRecentCommits } from "@/lib/github";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LogEntryItem } from "@/components/log-entry";
+
+const commitDateFmt = new Intl.DateTimeFormat("en-IN", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -38,7 +46,10 @@ async function ProjectDetail({ params }: Props) {
     notFound();
   }
 
-  const logs = await getLogsForProject(project.id);
+  const [logs, commits] = await Promise.all([
+    getLogsForProject(project.id),
+    project.github_repo ? getRecentCommits(project.github_repo, 5) : [],
+  ]);
   const repoUrl = project.github_repo
     ? `https://github.com/${project.github_repo}`
     : null;
@@ -113,6 +124,40 @@ async function ProjectDetail({ params }: Props) {
           </div>
         )}
       </section>
+      {commits.length > 0 && (
+        <section className="mt-16" aria-labelledby="recent-commits">
+          <h2 id="recent-commits" className="text-xl font-semibold text-ink">
+            Recent commits
+          </h2>
+          <ul className="mt-6 divide-y divide-outline border-y border-outline">
+            {commits.map((c) => (
+              <li
+                key={c.sha}
+                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4"
+              >
+                <a
+                  href={c.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium hover:text-primary"
+                >
+                  {c.message}
+                </a>
+                <div className="flex items-center gap-3 text-sm text-ink-muted">
+                  {c.date && (
+                    <time dateTime={c.date}>
+                      {commitDateFmt.format(new Date(c.date))}
+                    </time>
+                  )}
+                  <span className="rounded-full bg-tile px-2.5 py-0.5 text-xs font-medium text-ink">
+                    {c.shortSha}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }
