@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getNowStatus } from "@/lib/now";
 import { getProjects } from "@/lib/projects";
 import { QuickSettings } from "@/components/quick-settings";
@@ -33,42 +34,31 @@ export default async function Home() {
           Projects
         </h2>
         <ul className="mt-6 divide-y divide-outline border-y border-outline">
-          {projects.map((p) => {
-            const repoUrl = p.github_repo
-              ? `https://github.com/${p.github_repo}`
-              : null;
-            return (
-              <li key={p.slug} className="py-6">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="text-lg font-medium">
-                    {repoUrl ? (
-                      <a
-                        href={repoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="hover:text-primary"
-                      >
-                        {p.title}
-                      </a>
-                    ) : (
-                      p.title
-                    )}
-                  </h3>
-                  <span className="shrink-0 rounded-full bg-tile px-3 py-1 text-xs capitalize">
-                    {p.status}
-                  </span>
-                </div>
-                {p.summary && (
-                  <p className="mt-2 max-w-prose text-ink-muted">{p.summary}</p>
-                )}
-                {p.stack.length > 0 && (
-                  <p className="mt-3 text-sm text-ink-muted">
-                    {p.stack.join(", ")}
-                  </p>
-                )}
-              </li>
-            );
-          })}
+          {projects.map((p) => (
+            <li key={p.slug} className="py-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h3 className="text-lg font-medium">
+                  <Link
+                    href={`/projects/${p.slug}`}
+                    className="hover:text-primary"
+                  >
+                    {p.title}
+                  </Link>
+                </h3>
+                <span className="shrink-0 rounded-full bg-tile px-3 py-1 text-xs capitalize">
+                  {p.status}
+                </span>
+              </div>
+              {p.summary && (
+                <p className="mt-2 max-w-prose text-ink-muted">{p.summary}</p>
+              )}
+              {p.stack.length > 0 && (
+                <p className="mt-3 text-sm text-ink-muted">
+                  {p.stack.join(", ")}
+                </p>
+              )}
+            </li>
+          ))}
         </ul>
       </section>
 

@@ -4,6 +4,7 @@ import { supabase } from "@/lib/supabase";
 export type ProjectStatus = "building" | "paused" | "shipped" | "archived";
 
 export type Project = {
+  id: string;
   slug: string;
   title: string;
   summary: string | null;
@@ -15,7 +16,7 @@ export type Project = {
 };
 
 const COLUMNS =
-  "slug, title, summary, status, github_repo, cover_url, stack, featured";
+  "id, slug, title, summary, status, github_repo, cover_url, stack, featured";
 
 // Reads published projects from Supabase. The `"projects"` cache tag is busted
 // by /api/revalidate (e.g. a Supabase webhook on the projects table).
