@@ -8,6 +8,7 @@ import { getRecentCommits } from "@/lib/github";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LogEntryItem } from "@/components/log-entry";
+import { MetricChart } from "@/components/metric-chart";
 
 const commitDateFmt = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -103,6 +104,8 @@ async function ProjectDetail({ params }: Props) {
           </a>
         </div>
       )}
+
+      <MetricChart logs={logs} />
 
       <section className="mt-16" aria-labelledby="progress-log">
         <h2 id="progress-log" className="text-xl font-semibold text-ink">

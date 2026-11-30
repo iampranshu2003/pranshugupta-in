@@ -73,3 +73,32 @@ export async function getRecentLogs(limit = 15): Promise<LogWithProject[]> {
     }))
     .filter((row) => row.project !== null);
 }
+
+const istDayFmt = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Asia/Kolkata",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+// Returns a map of YYYY-MM-DD (IST) -> published log count for the activity heatmap.
+export async function getLogActivityCounts(): Promise<Record<string, number>> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("logs");
+
+  const { data, error } = await supabase
+    .from("logs")
+    .select("created_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+
+  if (error) throw new Error(error.message);
+
+  const counts: Record<string, number> = {};
+  for (const row of data ?? []) {
+    const day = istDayFmt.format(new Date(row.created_at));
+    counts[day] = (counts[day] ?? 0) + 1;
+  }
+  return counts;
+}

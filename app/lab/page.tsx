@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getProjects } from "@/lib/projects";
-import { getRecentLogs } from "@/lib/logs";
+import { getLogActivityCounts, getRecentLogs } from "@/lib/logs";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LogEntryItem } from "@/components/log-entry";
+import { ActivityHeatmap } from "@/components/activity-heatmap";
 
 export const metadata: Metadata = {
   title: "Lab — Pranshu Gupta",
@@ -13,9 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default async function LabPage() {
-  const [projects, recentLogs] = await Promise.all([
+  const [projects, recentLogs, activityCounts] = await Promise.all([
     getProjects(),
     getRecentLogs(15),
+    getLogActivityCounts(),
   ]);
 
   return (
@@ -30,6 +32,8 @@ export default async function LabPage() {
           A public lab notebook — projects I&apos;m actively building and a
           running log of daily progress, posted from my phone.
         </p>
+
+        <ActivityHeatmap counts={activityCounts} />
 
         <section className="mt-14" aria-labelledby="lab-projects">
           <h2 id="lab-projects" className="text-xl font-semibold text-ink">
