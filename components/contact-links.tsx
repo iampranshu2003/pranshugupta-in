@@ -1,27 +1,67 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { site } from "@/lib/site";
 
 const secondary = [
   { href: site.github, label: "GitHub" },
   { href: site.linkedin, label: "LinkedIn" },
-  { href: site.medium, label: "Blog" },
+  { href: site.medium, label: "Medium" },
 ];
 
 export function ContactLinks() {
+  const [copied, setCopied] = useState(false);
+
+  function copyEmail() {
+    navigator.clipboard?.writeText(site.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1600);
+  }
+
   return (
-    <div className="mt-8 flex flex-wrap gap-3">
+    <div className="mt-7 flex flex-wrap items-center gap-2.5">
       <a
         href={`mailto:${site.email}`}
-        className="rounded-full bg-primary px-5 py-2.5 font-medium text-on-primary"
+        className="pressable inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:opacity-90"
       >
-        Email me
+        <Mail size={15} aria-hidden />
+        <span>Email me</span>
       </a>
+
+      <button
+        type="button"
+        onClick={copyEmail}
+        aria-label="Copy email address"
+        className="pressable inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3.5 py-2 text-sm text-ink-muted hover:border-outline-strong hover:text-ink"
+      >
+        {copied ? (
+          <>
+            <Check size={14} className="text-live" aria-hidden />
+            <span className="text-ink">Copied</span>
+          </>
+        ) : (
+          <>
+            <Copy size={14} aria-hidden />
+            <span>Copy</span>
+          </>
+        )}
+      </button>
+
       {secondary.map((l) => (
         <a
           key={l.label}
           href={l.href}
-          className="rounded-full border border-outline px-5 py-2.5 font-medium hover:bg-panel"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-panel px-3.5 py-2 text-sm font-medium text-ink-muted hover:border-outline-strong hover:text-ink"
         >
-          {l.label}
+          <span>{l.label}</span>
+          <ArrowUpRight
+            size={14}
+            aria-hidden
+            className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
         </a>
       ))}
     </div>

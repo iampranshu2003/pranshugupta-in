@@ -3,6 +3,7 @@ import { Printer, ShieldCheck, LayoutGrid, Gamepad2 } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactLinks } from "@/components/contact-links";
+import { Reveal, SpotlightCard } from "@/components/motion-primitives";
 
 export const metadata: Metadata = {
   title: "About — Pranshu Gupta",
@@ -79,7 +80,7 @@ const skillGroups = [
     ],
   },
   {
-    label: "Architecture & practices",
+    label: "Architecture",
     items: [
       "MVVM",
       "MVI",
@@ -106,150 +107,174 @@ const beyondWork = [
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-6 sm:pt-10">
+    <div className="mx-auto max-w-3xl px-5 pb-20 pt-2">
       <SiteHeader />
 
-      <main className="mt-16">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          About
-        </h1>
+      <main className="mt-12 sm:mt-16">
+        <Reveal delay={0.02}>
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+            About
+          </h1>
 
-        <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink-muted">
-          <p>
-            I&apos;m Pranshu — an Android &amp; system-app developer, currently SDE
-            1 at Primebook in Delhi, where I build system apps for{" "}
-            <span className="text-ink">PrimeOS</span>, Primebook&apos;s
-            Android-based OS.
-          </p>
-          <p>
-            I&apos;ve spent 3+ years in production Kotlin — from consumer apps in
-            native Android and Compose Multiplatform across Android and iOS, to the
-            system layer I work on now.
-          </p>
-          <p>
-            On the side I&apos;m going deeper on system design and teaching myself
-            machine learning by shipping it inside my own apps. This site is half
-            portfolio, half public lab notebook — updated straight from an Android
-            app I&apos;m building alongside it.
-          </p>
-        </div>
-
-        {/* Current work — the focal panel of the page */}
-        <section className="mt-14" aria-labelledby="now">
-          <div className="flex items-baseline justify-between gap-3">
-            <h2 id="now" className="text-xl font-semibold text-ink">
-              Now at Primebook
-            </h2>
-            <span className="text-sm text-ink-muted">System apps for PrimeOS</span>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-ink-muted">
+            <p>
+              I&apos;m Pranshu — an Android &amp; system-app developer,
+              currently SDE 1 at Primebook in Delhi, where I build system apps
+              for <span className="text-ink">PrimeOS</span>, Primebook&apos;s
+              Android-based OS.
+            </p>
+            <p>
+              I&apos;ve spent 3+ years in production Kotlin — from consumer apps
+              in native Android and Compose Multiplatform across Android and
+              iOS, to the system layer I work on now.
+            </p>
+            <p>
+              On the side I&apos;m going deeper on system design and teaching
+              myself machine learning by shipping it inside my own apps. This
+              site is half portfolio, half public lab notebook — updated
+              straight from an Android app I built alongside it.
+            </p>
           </div>
-          <div className="mt-5 rounded-[28px] bg-panel p-3 shadow-[0_8px_30px_-12px_rgba(27,30,36,0.25)] sm:p-4">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <section className="mt-14" aria-labelledby="now">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2
+                id="now"
+                className="text-sm font-medium tracking-tight text-ink-muted"
+              >
+                Now at Primebook
+              </h2>
+              <span className="font-mono text-xs text-ink-muted">PrimeOS</span>
+            </div>
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {currentWork.map(({ Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="flex gap-3 rounded-[20px] bg-tile px-4 py-3"
-                >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-on-primary">
-                    <Icon size={18} aria-hidden />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="font-medium">{title}</p>
-                    <p className="mt-0.5 text-sm text-ink-muted">{desc}</p>
+                <SpotlightCard key={title} className="p-4">
+                  <div className="flex gap-3">
+                    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-outline bg-tile text-ink-muted">
+                      <Icon size={15} aria-hidden />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-ink">{title}</p>
+                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                        {desc}
+                      </p>
+                    </div>
                   </div>
+                </SpotlightCard>
+              ))}
+            </div>
+          </section>
+        </Reveal>
+
+        <Reveal delay={0.14}>
+          <section className="mt-14">
+            <h2 className="text-sm font-medium tracking-tight text-ink-muted">
+              Experience
+            </h2>
+            <ol className="mt-5 space-y-7 border-l border-outline pl-5">
+              {experience.map((job) => (
+                <li key={`${job.org}-${job.role}`} className="relative">
+                  <span
+                    aria-hidden
+                    className="absolute -left-[25px] top-1.5 size-2 rounded-full bg-primary ring-4 ring-surface"
+                  />
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h3 className="text-sm font-medium text-ink">
+                      {job.role}{" "}
+                      <span className="text-ink-muted">· {job.org}</span>
+                    </h3>
+                    <span className="font-mono text-xs tabular-nums text-ink-muted">
+                      {job.period}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-ink-muted">
+                    {job.note}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
+
+        <Reveal delay={0.18}>
+          <section className="mt-14">
+            <h2 className="text-sm font-medium tracking-tight text-ink-muted">
+              Stack
+            </h2>
+            <div className="mt-5 space-y-4">
+              {skillGroups.map((group) => (
+                <div
+                  key={group.label}
+                  className="grid gap-2 sm:grid-cols-[136px_1fr] sm:gap-4"
+                >
+                  <p className="text-xs font-medium text-ink-muted sm:pt-1">
+                    {group.label}
+                  </p>
+                  <ul className="flex flex-wrap gap-1.5">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-md border border-outline bg-panel px-2.5 py-1 font-mono text-xs text-ink"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
-          </div>
-        </section>
+          </section>
+        </Reveal>
 
-        {/* Experience — quiet timeline */}
-        <section className="mt-14">
-          <h2 className="text-xl font-semibold text-ink">Experience</h2>
-          <ol className="mt-6 space-y-8 border-l border-outline pl-6">
-            {experience.map((job) => (
-              <li key={`${job.org}-${job.role}`} className="relative">
-                <span
-                  aria-hidden
-                  className="absolute -left-[31px] top-1.5 size-2.5 rounded-full bg-primary ring-4 ring-surface"
-                />
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="font-medium text-ink">{job.role}</h3>
-                  <span className="text-sm text-ink-muted">{job.period}</span>
-                </div>
-                <p className="text-sm font-medium text-primary">{job.org}</p>
-                <p className="mt-1.5 max-w-prose text-ink-muted">{job.note}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <Reveal delay={0.22}>
+          <section className="mt-14">
+            <h2 className="text-sm font-medium tracking-tight text-ink-muted">
+              Education
+            </h2>
+            <ul className="mt-4 space-y-4">
+              {education.map((e) => (
+                <li key={e.school}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h3 className="text-sm font-medium text-ink">{e.school}</h3>
+                    <span className="font-mono text-xs tabular-nums text-ink-muted">
+                      {e.period}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-sm text-ink-muted">{e.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        {/* Skills — grouped chips */}
-        <section className="mt-14">
-          <h2 className="text-xl font-semibold text-ink">What I work with</h2>
-          <div className="mt-6 space-y-5">
-            {skillGroups.map((group) => (
-              <div
-                key={group.label}
-                className="grid gap-2 sm:grid-cols-[140px_1fr] sm:gap-4"
-              >
-                <p className="text-sm font-medium text-ink-muted sm:pt-1.5">
-                  {group.label}
-                </p>
-                <ul className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full bg-tile px-3 py-1.5 text-sm font-medium"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+          <section className="mt-14">
+            <h2 className="text-sm font-medium tracking-tight text-ink-muted">
+              Beyond work
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {beyondWork.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-sm leading-relaxed text-ink-muted before:mt-2 before:size-1.5 before:shrink-0 before:rounded-full before:bg-outline-strong before:content-['']"
+                >
+                  <span className="max-w-prose">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
-        {/* Education */}
-        <section className="mt-14">
-          <h2 className="text-xl font-semibold text-ink">Education</h2>
-          <ul className="mt-6 space-y-5">
-            {education.map((e) => (
-              <li key={e.school}>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                  <h3 className="font-medium text-ink">{e.school}</h3>
-                  <span className="text-sm text-ink-muted">{e.period}</span>
-                </div>
-                <p className="mt-1 text-ink-muted">{e.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Beyond work */}
-        <section className="mt-14">
-          <h2 className="text-xl font-semibold text-ink">Beyond work</h2>
-          <ul className="mt-5 space-y-3">
-            {beyondWork.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-ink-muted before:mt-2.5 before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary before:content-['']"
-              >
-                <span className="max-w-prose">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* Contact */}
-        <section className="mt-14">
-          <h2 className="text-xl font-semibold text-ink">Get in touch</h2>
-          <p className="mt-3 text-ink-muted">
-            Easiest way to reach me is email, or find me on GitHub, LinkedIn, and
-            my blog.
-          </p>
-          <ContactLinks />
-        </section>
+          <section className="mt-14">
+            <h2 className="text-sm font-medium tracking-tight text-ink-muted">
+              Get in touch
+            </h2>
+            <p className="mt-2 text-sm text-ink-muted">
+              Easiest way to reach me is email, or find me on GitHub, LinkedIn,
+              and Medium.
+            </p>
+            <ContactLinks />
+          </section>
+        </Reveal>
       </main>
 
       <SiteFooter />

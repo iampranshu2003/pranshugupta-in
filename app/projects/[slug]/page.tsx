@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { getProject, getProjects } from "@/lib/projects";
 import { getLogsForProject } from "@/lib/logs";
 import { getRecentCommits } from "@/lib/github";
@@ -9,6 +10,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { LogEntryItem } from "@/components/log-entry";
 import { MetricChart } from "@/components/metric-chart";
+import { Reveal, SpotlightCard } from "@/components/motion-primitives";
 
 const commitDateFmt = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -56,110 +58,133 @@ async function ProjectDetail({ params }: Props) {
     : null;
 
   return (
-    <main className="mt-12">
-      <Link
-        href="/lab"
-        className="text-sm text-ink-muted hover:text-ink"
-      >
-        Back to Lab
-      </Link>
+    <main className="mt-10 sm:mt-14">
+      <Reveal delay={0.02}>
+        <Link
+          href="/lab"
+          className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"
+        >
+          <ArrowLeft size={14} aria-hidden />
+          <span>Back to Lab</span>
+        </Link>
 
-      <div className="mt-6 flex flex-wrap items-baseline justify-between gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
-          {project.title}
-        </h1>
-        <span className="shrink-0 rounded-full bg-tile px-3 py-1 text-xs font-medium capitalize">
-          {project.status}
-        </span>
-      </div>
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-4">
+          <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+            {project.title}
+          </h1>
+          <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline bg-tile px-3 py-1 text-xs capitalize text-ink-muted">
+            <span
+              aria-hidden
+              className={`size-1.5 rounded-full ${
+                project.status === "building" ? "bg-live" : "bg-ink-muted"
+              }`}
+            />
+            {project.status}
+          </span>
+        </div>
 
-      {project.summary && (
-        <p className="mt-5 max-w-prose text-lg leading-relaxed text-ink-muted">
-          {project.summary}
-        </p>
-      )}
+        {project.summary && (
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-ink-muted">
+            {project.summary}
+          </p>
+        )}
 
-      {project.stack.length > 0 && (
-        <ul className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap items-center gap-2">
           {project.stack.map((tech) => (
-            <li
+            <span
               key={tech}
-              className="rounded-full bg-tile px-3 py-1 text-xs font-medium"
+              className="rounded-md border border-outline bg-tile px-2.5 py-1 font-mono text-[11px] text-ink-muted"
             >
               {tech}
-            </li>
+            </span>
           ))}
-        </ul>
-      )}
-
-      {repoUrl && (
-        <div className="mt-6">
-          <a
-            href={repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-full border border-outline px-5 py-2.5 text-sm font-medium hover:bg-panel"
-          >
-            View on GitHub
-          </a>
+          {repoUrl && (
+            <a
+              href={repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-panel px-3.5 py-1 text-xs font-medium text-ink hover:border-outline-strong"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight
+                size={13}
+                aria-hidden
+                className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+          )}
         </div>
-      )}
+      </Reveal>
 
       <MetricChart logs={logs} />
 
-      <section className="mt-16" aria-labelledby="progress-log">
-        <h2 id="progress-log" className="text-xl font-semibold text-ink">
-          Progress log
-        </h2>
-
-        {logs.length > 0 ? (
-          <ol className="mt-6 space-y-8 border-l border-outline pl-6">
-            {logs.map((log) => (
-              <LogEntryItem key={log.id} log={log} />
-            ))}
-          </ol>
-        ) : (
-          <div className="mt-6 rounded-[28px] bg-panel p-6 shadow-[0_8px_30px_-12px_rgba(27,30,36,0.25)]">
-            <p className="max-w-prose text-ink-muted">
-              No progress logs posted for {project.title} yet. Daily notes,
-              screenshots, diagrams, and metrics will appear here as I build.
-            </p>
-          </div>
-        )}
-      </section>
-      {commits.length > 0 && (
-        <section className="mt-16" aria-labelledby="recent-commits">
-          <h2 id="recent-commits" className="text-xl font-semibold text-ink">
-            Recent commits
+      <Reveal delay={0.1}>
+        <section className="mt-14" aria-labelledby="progress-log">
+          <h2
+            id="progress-log"
+            className="text-sm font-medium tracking-tight text-ink-muted"
+          >
+            Progress log
           </h2>
-          <ul className="mt-6 divide-y divide-outline border-y border-outline">
-            {commits.map((c) => (
-              <li
-                key={c.sha}
-                className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-              >
-                <a
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0 flex-1 font-medium hover:text-primary"
-                >
-                  {c.message}
-                </a>
-                <div className="flex shrink-0 items-center gap-3 text-sm text-ink-muted">
-                  {c.date && (
-                    <time dateTime={c.date}>
-                      {commitDateFmt.format(new Date(c.date))}
-                    </time>
-                  )}
-                  <span className="rounded-full bg-tile px-2.5 py-0.5 text-xs font-medium text-ink">
-                    {c.shortSha}
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
+
+          {logs.length > 0 ? (
+            <ol className="mt-6 space-y-8 border-l border-outline pl-6">
+              {logs.map((log) => (
+                <LogEntryItem key={log.id} log={log} />
+              ))}
+            </ol>
+          ) : (
+            <SpotlightCard className="mt-4 p-5">
+              <p className="max-w-prose text-sm leading-relaxed text-ink-muted">
+                No progress logs posted for {project.title} yet. Daily notes,
+                screenshots, diagrams, and metrics will appear here as I build.
+              </p>
+            </SpotlightCard>
+          )}
         </section>
+      </Reveal>
+
+      {commits.length > 0 && (
+        <Reveal delay={0.16}>
+          <section className="mt-14" aria-labelledby="recent-commits">
+            <h2
+              id="recent-commits"
+              className="text-sm font-medium tracking-tight text-ink-muted"
+            >
+              Recent commits
+            </h2>
+            <ul className="mt-4 divide-y divide-outline border-y border-outline">
+              {commits.map((c) => (
+                <li
+                  key={c.sha}
+                  className="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
+                >
+                  <a
+                    href={c.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-w-0 flex-1 text-sm font-medium text-ink hover:underline"
+                  >
+                    {c.message}
+                  </a>
+                  <div className="flex shrink-0 items-center gap-3 text-xs text-ink-muted">
+                    {c.date && (
+                      <time
+                        dateTime={c.date}
+                        className="font-mono tabular-nums"
+                      >
+                        {commitDateFmt.format(new Date(c.date))}
+                      </time>
+                    )}
+                    <span className="rounded-md border border-outline bg-tile px-2 py-0.5 font-mono text-[11px] text-ink">
+                      {c.shortSha}
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
       )}
     </main>
   );
@@ -167,12 +192,12 @@ async function ProjectDetail({ params }: Props) {
 
 export default function ProjectPage(props: Props) {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-6 sm:pt-10">
+    <div className="mx-auto max-w-3xl px-5 pb-20 pt-2">
       <SiteHeader />
 
       <Suspense
         fallback={
-          <main className="mt-16 text-ink-muted">Loading project…</main>
+          <main className="mt-16 text-sm text-ink-muted">Loading project…</main>
         }
       >
         <ProjectDetail params={props.params} />

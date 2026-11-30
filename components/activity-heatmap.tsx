@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useSyncExternalStore } from "react";
+import { SpotlightCard } from "@/components/motion-primitives";
 
 const emptySubscribe = () => () => {};
 
@@ -35,15 +36,14 @@ const labelFmt = new Intl.DateTimeFormat("en-IN", {
 });
 
 function cellColor(count: number): string {
-  if (count === 0) return "bg-surface ring-1 ring-inset ring-outline/60";
-  if (count === 1) return "bg-tile";
-  if (count === 2) return "bg-primary/60";
-  return "bg-primary";
+  if (count === 0) return "bg-tile ring-1 ring-inset ring-outline";
+  if (count === 1) return "bg-live/30";
+  if (count === 2) return "bg-live/60";
+  return "bg-live";
 }
 
 function buildWeeks(counts: Record<string, number>): Cell[][] {
   const now = new Date();
-  // End on Saturday of the current week so columns stay aligned Sun..Sat.
   const end = new Date(now);
   end.setDate(end.getDate() + (6 - end.getDay()));
 
@@ -75,8 +75,6 @@ type Props = {
 };
 
 export function ActivityHeatmap({ counts }: Props) {
-  // Only compute today's trailing window on the client so we never call
-  // new Date() during Next 16 SSR prerendering under Cache Components.
   const isClient = useIsClient();
   const weeks = useMemo(
     () => (isClient ? buildWeeks(counts) : null),
@@ -86,17 +84,20 @@ export function ActivityHeatmap({ counts }: Props) {
   const totalLogs = Object.values(counts).reduce((sum, n) => sum + n, 0);
 
   return (
-    <section className="mt-14" aria-labelledby="lab-activity">
+    <section className="mt-12" aria-labelledby="lab-activity">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 id="lab-activity" className="text-xl font-semibold text-ink">
+        <h2
+          id="lab-activity"
+          className="text-sm font-medium tracking-tight text-ink-muted"
+        >
           Activity
         </h2>
-        <span className="text-sm text-ink-muted">
+        <span className="font-mono text-xs tabular-nums text-ink-muted">
           {totalLogs === 1 ? "1 log" : `${totalLogs} logs`}
         </span>
       </div>
 
-      <div className="mt-5 rounded-[28px] bg-panel p-4 shadow-[0_8px_30px_-12px_rgba(27,30,36,0.25)] sm:p-5">
+      <SpotlightCard className="mt-4 p-4 sm:p-5">
         {weeks ? (
           <div className="overflow-x-auto pb-1">
             <div className="inline-flex gap-1.5">
@@ -117,15 +118,15 @@ export function ActivityHeatmap({ counts }: Props) {
           <div className="h-[134px]" aria-hidden />
         )}
 
-        <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-ink-muted">
+        <div className="mt-3 flex items-center justify-end gap-1.5 text-[11px] text-ink-muted">
           <span>Less</span>
-          <span className="size-3 rounded-[3px] bg-surface ring-1 ring-inset ring-outline/60" />
-          <span className="size-3 rounded-[3px] bg-tile" />
-          <span className="size-3 rounded-[3px] bg-primary/60" />
-          <span className="size-3 rounded-[3px] bg-primary" />
+          <span className="size-3 rounded-[3px] bg-tile ring-1 ring-inset ring-outline" />
+          <span className="size-3 rounded-[3px] bg-live/30" />
+          <span className="size-3 rounded-[3px] bg-live/60" />
+          <span className="size-3 rounded-[3px] bg-live" />
           <span>More</span>
         </div>
-      </div>
+      </SpotlightCard>
     </section>
   );
 }
