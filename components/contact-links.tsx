@@ -23,7 +23,7 @@ export function ContactLinks() {
     <div className="mt-7 flex flex-wrap items-center gap-2.5">
       <a
         href={`mailto:${site.email}`}
-        className="pressable inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:opacity-90"
+        className="pressable inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand shadow-[0_4px_14px_-4px_rgba(31,61,255,0.5)] hover:opacity-95"
       >
         <Mail size={15} aria-hidden />
         <span>Email me</span>
@@ -33,7 +33,7 @@ export function ContactLinks() {
         type="button"
         onClick={copyEmail}
         aria-label="Copy email address"
-        className="pressable inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3.5 py-2 text-sm text-ink-muted hover:border-outline-strong hover:text-ink"
+        className="pressable inline-flex items-center gap-1.5 rounded-full border border-outline bg-white px-3.5 py-2 text-sm text-ink-muted hover:border-outline-strong hover:text-ink"
       >
         {copied ? (
           <>
@@ -54,13 +54,13 @@ export function ContactLinks() {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-panel px-3.5 py-2 text-sm font-medium text-ink-muted hover:border-outline-strong hover:text-ink"
+          className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-white px-3.5 py-2 text-sm font-medium text-ink-muted hover:border-outline-strong hover:text-ink"
         >
           <span>{l.label}</span>
           <ArrowUpRight
             size={14}
             aria-hidden
-            className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
           />
         </a>
       ))}

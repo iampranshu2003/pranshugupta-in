@@ -14,8 +14,8 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#09090b",
-          color: "#f4f4f5",
+          backgroundColor: "#ffffff",
+          color: "#141414",
           padding: "64px",
           fontFamily: "system-ui, sans-serif",
         }}
@@ -23,13 +23,13 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <div
             style={{
-              width: "12px",
-              height: "12px",
+              width: "14px",
+              height: "14px",
               borderRadius: "9999px",
-              backgroundColor: "#34d399",
+              backgroundColor: "#1f3dff",
             }}
           />
-          <span style={{ fontSize: "24px", color: "#8a8f98" }}>
+          <span style={{ fontSize: "24px", color: "#6b6b66" }}>
             pranshugupta.in
           </span>
         </div>
@@ -37,24 +37,26 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
           <div
             style={{
-              fontSize: "76px",
-              fontWeight: 600,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.05,
+              display: "flex",
+              flexDirection: "column",
+              fontSize: "70px",
+              fontWeight: 700,
+              letterSpacing: "-0.035em",
+              lineHeight: 1.08,
             }}
           >
-            Pranshu Gupta
+            <span>I build Android apps,</span>
+            <span style={{ color: "#8c8c87" }}>
+              system UI &amp; on-device ML.
+            </span>
           </div>
           <div
             style={{
-              fontSize: "30px",
-              color: "#8a8f98",
-              maxWidth: "880px",
-              lineHeight: 1.4,
+              fontSize: "28px",
+              color: "#6b6b66",
             }}
           >
-            Android &amp; system-app developer at Primebook. Portfolio, writing,
-            and live lab notebook.
+            Pranshu Gupta · SDE 1 at Primebook · New Delhi
           </div>
         </div>
 
@@ -63,11 +65,11 @@ export default function OpenGraphImage() {
             <div
               key={tag}
               style={{
-                backgroundColor: "#111114",
-                border: "1px solid rgba(255,255,255,0.12)",
-                color: "#a1a1aa",
+                backgroundColor: "#f5f5f3",
+                border: "1px solid #e6e6e1",
+                color: "#141414",
                 padding: "10px 20px",
-                borderRadius: "10px",
+                borderRadius: "9999px",
                 fontSize: "20px",
               }}
             >

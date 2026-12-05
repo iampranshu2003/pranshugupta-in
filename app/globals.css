@@ -1,56 +1,45 @@
 @import "tailwindcss";
 
 :root {
-  --surface: #fafafa;
-  --panel: #ffffff;
-  --tile: #f2f3f5;
-  --ink: #111113;
-  --ink-muted: #666a73;
-  --outline: rgba(17, 17, 19, 0.09);
-  --outline-strong: rgba(17, 17, 19, 0.16);
-  --primary: #18181b;
-  --on-primary: #fafafa;
-  --accent: #3b82f6;
-  --live: #10b981;
-  --spotlight: rgba(17, 17, 19, 0.04);
-  --inner-highlight: rgba(255, 255, 255, 0.8);
+  --surface: #ffffff;
+  --panel: #f5f5f3;
+  --panel-elevated: #ffffff;
+  --tile: #ecece8;
+  --ink: #141414;
+  --ink-muted: #6b6b66;
+  --ink-soft: #8c8c87;
+  --outline: #e6e6e1;
+  --outline-strong: #cfcfc8;
+  --primary: #141414;
+  --on-primary: #ffffff;
+  --brand: #1f3dff;
+  --on-brand: #ffffff;
+  --live: #16a34a;
+  --spotlight: rgba(31, 61, 255, 0.05);
+  --inner-highlight: rgba(255, 255, 255, 0.9);
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --surface: #09090b;
-    --panel: #111114;
-    --tile: rgba(255, 255, 255, 0.04);
-    --ink: #f4f4f5;
-    --ink-muted: #8a8f98;
-    --outline: rgba(255, 255, 255, 0.08);
-    --outline-strong: rgba(255, 255, 255, 0.16);
-    --primary: #f4f4f5;
-    --on-primary: #09090b;
-    --accent: #93c5fd;
-    --live: #34d399;
-    --spotlight: rgba(255, 255, 255, 0.06);
-    --inner-highlight: rgba(255, 255, 255, 0.06);
-    color-scheme: dark;
-  }
 }
 
 @theme inline {
   --color-surface: var(--surface);
   --color-panel: var(--panel);
+  --color-panel-elevated: var(--panel-elevated);
   --color-tile: var(--tile);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-soft: var(--ink-soft);
   --color-outline: var(--outline);
   --color-outline-strong: var(--outline-strong);
   --color-primary: var(--primary);
   --color-on-primary: var(--on-primary);
-  --color-accent: var(--accent);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
   --color-live: var(--live);
+  --font-display: var(--font-bricolage), var(--font-figtree), system-ui, sans-serif;
   --font-sans: var(--font-figtree), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-literata), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-hand: var(--font-caveat), cursive;
 }
 
 html {
@@ -59,36 +48,38 @@ html {
 
 body {
   background-color: var(--surface);
-  background-image: radial-gradient(
-    ellipse 65% 40% at 50% -12%,
-    var(--spotlight),
-    transparent 75%
-  );
-  background-repeat: no-repeat;
+  color: var(--ink);
   min-height: 100vh;
 }
 
 ::selection {
-  background-color: var(--primary);
-  color: var(--on-primary);
+  background-color: var(--brand);
+  color: var(--on-brand);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand);
   outline-offset: 2px;
   border-radius: 8px;
 }
 
-/* Tactile Emil Kowalski style press feedback */
+/* Tactile press feedback */
 .pressable {
   transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease;
+    color 150ms ease,
+    box-shadow 150ms ease;
 }
 
 .pressable:active {
   transform: scale(0.97);
+}
+
+/* Subtle dot-grid canvas for interactive sections */
+.dot-grid {
+  background-image: radial-gradient(var(--outline-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Cursor-tracking spotlight card */
@@ -96,8 +87,8 @@ body {
   position: relative;
   border: 1px solid var(--outline);
   background-color: var(--panel);
-  box-shadow: inset 0 1px 0 0 var(--inner-highlight);
-  transition: border-color 200ms ease, background-color 200ms ease;
+  transition: border-color 200ms ease, background-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 .spotlight-card::before {
@@ -149,15 +140,6 @@ body {
   }
 }
 
-/* Shiki dual-theme support under prefers-color-scheme: dark */
-@media (prefers-color-scheme: dark) {
-  .shiki,
-  .shiki span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-  }
-}
-
 /* Long-form article & markdown typography */
 .prose-article {
   color: var(--ink);
@@ -170,31 +152,31 @@ body {
 
 .prose-article h2 {
   margin-top: 2.2em;
-  font-family: var(--font-sans);
-  font-size: 1.375rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.25;
   letter-spacing: -0.02em;
 }
 
 .prose-article h3 {
   margin-top: 1.6em;
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.35;
 }
 
 .prose-article a {
-  color: var(--ink);
+  color: var(--brand);
   text-decoration: underline;
-  text-decoration-color: var(--outline-strong);
+  text-decoration-color: rgba(31, 61, 255, 0.35);
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease;
 }
 
 .prose-article a:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--brand);
 }
 
 .prose-article ul,
@@ -215,7 +197,7 @@ body {
 }
 
 .prose-article blockquote {
-  border-left: 2px solid var(--outline-strong);
+  border-left: 2px solid var(--brand);
   padding-left: 1rem;
   color: var(--ink-muted);
 }
@@ -223,7 +205,7 @@ body {
 .prose-article :not(pre) > code {
   border-radius: 6px;
   border: 1px solid var(--outline);
-  background-color: var(--tile);
+  background-color: var(--panel);
   padding: 0.12em 0.4em;
   font-family: var(--font-mono);
   font-size: 0.85em;
