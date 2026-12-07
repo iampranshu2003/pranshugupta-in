@@ -124,15 +124,13 @@ export default async function Home() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 border-t border-outline pt-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <div className="mt-8 flex flex-col justify-between gap-6 border-t border-outline pt-6 lg:flex-row lg:items-center">
+            <p className="max-w-lg text-base leading-relaxed text-ink-muted sm:text-lg">
               3+ years in production Kotlin — shipping PrimeOS system apps by
               day, building cross-platform KMP &amp; ML side projects by night,
               and updating this site straight from my own Android app.
             </p>
-            <div className="lg:flex lg:justify-end">
-              <ContactLinks />
-            </div>
+            <ContactLinks className="mt-0 shrink-0" />
           </div>
         </Reveal>
 

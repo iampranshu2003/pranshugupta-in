@@ -10,7 +10,7 @@ const secondary = [
   { href: site.medium, label: "Medium" },
 ];
 
-export function ContactLinks() {
+export function ContactLinks({ className = "mt-7" }: { className?: string }) {
   const [copied, setCopied] = useState(false);
 
   function copyEmail() {
@@ -20,7 +20,7 @@ export function ContactLinks() {
   }
 
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-2.5">
+    <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
       <a
         href={`mailto:${site.email}`}
         className="pressable inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand shadow-[0_4px_14px_-4px_rgba(31,61,255,0.5)] hover:opacity-95"

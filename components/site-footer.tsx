@@ -52,7 +52,7 @@ export function SiteFooter() {
           <div className="mt-6 flex flex-wrap items-center gap-2.5">
             <a
               href={`mailto:${site.email}`}
-              className="pressable inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink hover:bg-white/90"
+              className="pressable inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-[#141414] hover:bg-white/90"
             >
               {site.email}
             </a>
