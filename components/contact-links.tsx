@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
 import { site } from "@/lib/site";
+import { Magnetic } from "@/components/motion-primitives";
 
 const secondary = [
   { href: site.github, label: "GitHub" },
@@ -21,13 +22,15 @@ export function ContactLinks({ className = "mt-7" }: { className?: string }) {
 
   return (
     <div className={`flex flex-wrap items-center gap-2.5 ${className}`}>
-      <a
-        href={`mailto:${site.email}`}
-        className="pressable inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand shadow-[0_4px_14px_-4px_rgba(31,61,255,0.5)] hover:opacity-95"
-      >
-        <Mail size={15} aria-hidden />
-        <span>Email me</span>
-      </a>
+      <Magnetic strength={0.2}>
+        <a
+          href={`mailto:${site.email}`}
+          className="pressable inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-medium text-on-brand shadow-[0_4px_14px_-4px_rgba(31,61,255,0.5)] hover:opacity-95"
+        >
+          <Mail size={15} aria-hidden />
+          <span>Email me</span>
+        </a>
+      </Magnetic>
 
       <button
         type="button"

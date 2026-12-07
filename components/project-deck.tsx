@@ -1,6 +1,11 @@
+"use client";
+
+import { useRef } from "react";
 import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { ArrowUpRight, Camera, CheckCircle2, Smartphone, Split, WifiOff, Layers } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { Magnetic } from "@/components/motion-primitives";
 
 type ShowcaseCard = {
   slug: string;
@@ -258,108 +263,148 @@ function CardVisual({ kind }: { kind: ShowcaseCard["visual"] }) {
   );
 }
 
+function DeckCard({
+  card,
+  index,
+  total,
+  isLast,
+}: {
+  card: ShowcaseCard;
+  index: number;
+  total: string;
+  isLast: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start 110px", "end 110px"],
+  });
+
+  const scale = useTransform(scrollYProgress, [0, 1], [1, isLast ? 1 : 0.965]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [1, isLast ? 1 : 0.84]);
+
+  const num = String(index + 1).padStart(2, "0");
+  const isDark = card.variant === "dark";
+  const isStone = card.variant === "stone";
+
+  const shellClass = isDark
+    ? "border-white/10 bg-[#111114] text-[#f4f4f5]"
+    : isStone
+      ? "border-outline bg-tile text-ink"
+      : "border-outline bg-panel-elevated text-ink";
+
+  const mutedClass = isDark ? "text-[#9a9aa3]" : "text-ink-muted";
+  const pillClass = isDark
+    ? "border-white/15 bg-white/5 text-[#d4d4d8]"
+    : "border-outline-strong bg-panel text-ink";
+  const ctaClass = isDark
+    ? "bg-white text-[#111114] hover:bg-white/90"
+    : "bg-primary text-on-primary hover:opacity-90";
+  const dividerClass = isDark ? "border-white/10" : "border-outline";
+
+  return (
+    <motion.article
+      ref={ref}
+      style={reduced ? undefined : { scale, opacity }}
+      className={`group origin-top rounded-[26px] border p-3 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.22)] will-change-transform lg:sticky lg:top-24 ${shellClass}`}
+    >
+      <div className="grid grid-cols-1 gap-4 lg:min-h-[480px] lg:grid-cols-[0.86fr_1.14fr] lg:gap-5">
+        {/* Left Editorial Info Column */}
+        <div className="flex flex-col justify-between p-4 sm:p-6">
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className={`font-mono text-xs ${mutedClass}`}>
+                {num} / {total} · {card.category}
+              </span>
+            </div>
+
+            <h3 className="mt-6 font-display text-4xl font-semibold leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-[3.4rem]">
+              {card.title}
+            </h3>
+
+            <p className={`mt-3 font-mono text-xs ${mutedClass}`}>
+              {card.subhead}
+            </p>
+
+            <p
+              className={`mt-4 max-w-[38ch] text-sm leading-relaxed sm:text-base ${mutedClass}`}
+            >
+              {card.summary}
+            </p>
+
+            <ul className="mt-5 flex flex-wrap gap-1.5">
+              {card.stack.map((tech) => (
+                <li
+                  key={tech}
+                  className={`rounded-full border px-3 py-1 font-mono text-[11px] ${pillClass}`}
+                >
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Bottom KPI + CTA Bar */}
+          <div
+            className={`mt-8 flex flex-wrap items-end justify-between gap-4 border-t pt-5 ${dividerClass}`}
+          >
+            <div>
+              <p className="font-display text-3xl font-bold leading-none tracking-[-0.05em] text-brand sm:text-4xl">
+                {card.metricValue}
+              </p>
+              <p className={`mt-1.5 font-mono text-[11px] ${mutedClass}`}>
+                {card.metricLabel}
+              </p>
+            </div>
+
+            <Magnetic strength={0.18}>
+              <Link
+                href={card.href}
+                className={`pressable group/btn inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium ${ctaClass}`}
+              >
+                <span>{card.ctaLabel}</span>
+                <span className="relative inline-flex size-4 overflow-hidden">
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className="transition-transform duration-200 ease-out group-hover/btn:-translate-y-4 group-hover/btn:translate-x-4"
+                  />
+                  <ArrowUpRight
+                    size={16}
+                    aria-hidden
+                    className="absolute inset-0 -translate-x-4 translate-y-4 transition-transform duration-200 ease-out group-hover/btn:translate-x-0 group-hover/btn:translate-y-0"
+                  />
+                </span>
+              </Link>
+            </Magnetic>
+          </div>
+        </div>
+
+        {/* Right Visual Showcase Column */}
+        <div className="flex">
+          <CardVisual kind={card.visual} />
+        </div>
+      </div>
+    </motion.article>
+  );
+}
+
 export function ProjectDeck({ projects }: { projects: Project[] }) {
   const cards = buildCards(projects);
   const total = String(cards.length).padStart(2, "0");
 
   return (
     <div className="space-y-6">
-      {cards.map((card, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        const isDark = card.variant === "dark";
-        const isStone = card.variant === "stone";
-
-        const shellClass = isDark
-          ? "border-white/10 bg-[#111114] text-[#f4f4f5]"
-          : isStone
-            ? "border-outline bg-tile text-ink"
-            : "border-outline bg-panel-elevated text-ink";
-
-        const mutedClass = isDark ? "text-[#9a9aa3]" : "text-ink-muted";
-        const pillClass = isDark
-          ? "border-white/15 bg-white/5 text-[#d4d4d8]"
-          : "border-outline-strong bg-panel text-ink";
-        const ctaClass = isDark
-          ? "bg-white text-[#111114] hover:bg-white/90"
-          : "bg-primary text-on-primary hover:opacity-90";
-        const dividerClass = isDark ? "border-white/10" : "border-outline";
-
-        return (
-          <article
-            key={card.slug}
-            className={`group rounded-[26px] border p-3 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.22)] transition-shadow lg:sticky lg:top-24 ${shellClass}`}
-          >
-            <div className="grid grid-cols-1 gap-4 lg:min-h-[480px] lg:grid-cols-[0.86fr_1.14fr] lg:gap-5">
-              {/* Left Editorial Info Column */}
-              <div className="flex flex-col justify-between p-4 sm:p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className={`font-mono text-xs ${mutedClass}`}>
-                      {num} / {total} · {card.category}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-6 font-display text-4xl font-semibold leading-[0.92] tracking-[-0.05em] sm:text-5xl lg:text-[3.4rem]">
-                    {card.title}
-                  </h3>
-
-                  <p className={`mt-3 font-mono text-xs ${mutedClass}`}>
-                    {card.subhead}
-                  </p>
-
-                  <p
-                    className={`mt-4 max-w-[38ch] text-sm leading-relaxed sm:text-base ${mutedClass}`}
-                  >
-                    {card.summary}
-                  </p>
-
-                  <ul className="mt-5 flex flex-wrap gap-1.5">
-                    {card.stack.map((tech) => (
-                      <li
-                        key={tech}
-                        className={`rounded-full border px-3 py-1 font-mono text-[11px] ${pillClass}`}
-                      >
-                        {tech}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Bottom KPI + CTA Bar */}
-                <div
-                  className={`mt-8 flex flex-wrap items-end justify-between gap-4 border-t pt-5 ${dividerClass}`}
-                >
-                  <div>
-                    <p className="font-display text-3xl font-bold leading-none tracking-[-0.05em] text-brand sm:text-4xl">
-                      {card.metricValue}
-                    </p>
-                    <p className={`mt-1.5 font-mono text-[11px] ${mutedClass}`}>
-                      {card.metricLabel}
-                    </p>
-                  </div>
-
-                  <Link
-                    href={card.href}
-                    className={`pressable inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium ${ctaClass}`}
-                  >
-                    <span>{card.ctaLabel}</span>
-                    <ArrowUpRight
-                      size={16}
-                      aria-hidden
-                      className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Right Visual Showcase Column */}
-              <div className="flex">
-                <CardVisual kind={card.visual} />
-              </div>
-            </div>
-          </article>
-        );
-      })}
+      {cards.map((card, idx) => (
+        <DeckCard
+          key={card.slug}
+          card={card}
+          index={idx}
+          total={total}
+          isLast={idx === cards.length - 1}
+        />
+      ))}
     </div>
   );
 }

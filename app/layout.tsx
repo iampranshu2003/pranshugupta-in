@@ -7,6 +7,7 @@ import {
   Literata,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ScrollProgress } from "@/components/scroll-progress";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -65,6 +66,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="bg-surface font-sans text-ink antialiased">
+        <ScrollProgress />
         {children}
         <Analytics />
       </body>

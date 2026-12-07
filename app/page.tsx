@@ -10,7 +10,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { ContactLinks } from "@/components/contact-links";
 import { ProjectDeck } from "@/components/project-deck";
 import { OffTheClock } from "@/components/off-the-clock";
-import { Reveal, SpotlightCard } from "@/components/motion-primitives";
+import { MaskLine, Reveal, SpotlightCard } from "@/components/motion-primitives";
 
 const primeOsAreas = [
   {
@@ -78,7 +78,7 @@ export default async function Home() {
 
       <main className="space-y-24 sm:space-y-32">
         {/* 1. OVERSIZED EDITORIAL HERO */}
-        <Reveal delay={0.02} className="pt-10 sm:pt-16">
+        <Reveal immediate delay={0.02} className="pt-10 sm:pt-16">
           <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
@@ -101,11 +101,11 @@ export default async function Home() {
                 </Link>
               </div>
 
-              <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
-                I build Android apps,{" "}
-                <span className="text-ink-soft">
+              <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-ink">
+                <MaskLine delay={0.05}>I build Android apps,</MaskLine>
+                <MaskLine delay={0.14} className="text-ink-soft">
                   system UI &amp; on-device ML.
-                </span>
+                </MaskLine>
               </h1>
             </div>
 
