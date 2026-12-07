@@ -94,8 +94,8 @@ export function SiteFooter() {
       </div>
 
       <div className="mt-12 border-t border-white/15 pt-6">
-        <p className="font-display text-4xl font-bold tracking-[-0.04em] text-white/95 sm:text-6xl">
-          {site.name}
+        <p className="font-display text-[clamp(3rem,11vw,8.5rem)] font-bold leading-[0.86] tracking-[-0.06em] text-white/95">
+          Pranshu.
         </p>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/75">
           <span>

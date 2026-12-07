@@ -8,7 +8,7 @@ import { QuickSettings } from "@/components/quick-settings";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactLinks } from "@/components/contact-links";
-import { PhonePreview } from "@/components/phone-preview";
+import { ProjectDeck } from "@/components/project-deck";
 import { OffTheClock } from "@/components/off-the-clock";
 import { Reveal, SpotlightCard } from "@/components/motion-primitives";
 
@@ -70,37 +70,38 @@ export default async function Home() {
     getAllWritingItems(),
   ]);
 
-  const latestWriting = allWriting.slice(0, 3);
+  const latestWriting = allWriting.slice(0, 4);
 
   return (
-    <div id="top" className="mx-auto max-w-4xl px-5 pb-12 pt-2">
+    <div id="top" className="mx-auto max-w-6xl px-5 pb-12 pt-2 sm:px-8">
       <SiteHeader />
 
-      <main className="space-y-20 sm:space-y-24">
-        {/* 1. HERO */}
-        <Reveal delay={0.02} className="pt-8 sm:pt-14">
-          <div className="flex flex-col-reverse gap-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+      <main className="space-y-24 sm:space-y-32">
+        {/* 1. OVERSIZED EDITORIAL HERO */}
+        <Reveal delay={0.02} className="pt-10 sm:pt-16">
+          <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="min-w-0 flex-1">
-              <p className="font-hand text-2xl leading-none text-brand">
-                Hi, I&apos;m Pranshu — SDE 1 at Primebook
-              </p>
-              <Link
-                href="/now"
-                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3 py-1 text-xs text-ink-muted hover:border-outline-strong hover:text-ink"
-              >
-                <span className="relative flex size-1.5">
-                  <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-live" />
-                  <span className="relative inline-flex size-1.5 rounded-full bg-live" />
-                </span>
-                <span>
-                  {now.location_city
-                    ? `Based in ${now.location_city}`
-                    : "New Delhi"}
-                  {now.building ? ` · Building ${now.building}` : ""}
-                </span>
-              </Link>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="font-hand text-2xl leading-none text-brand sm:text-3xl">
+                  Hi, I&apos;m Pranshu — SDE 1 at Primebook
+                </p>
+                <Link
+                  href="/now"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3 py-1 font-mono text-[11px] text-ink-muted hover:border-outline-strong hover:text-ink"
+                >
+                  <span className="relative flex size-1.5">
+                    <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-live" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-live" />
+                  </span>
+                  <span>
+                    {now.location_city
+                      ? `Based in ${now.location_city}`
+                      : "New Delhi"}
+                  </span>
+                </Link>
+              </div>
 
-              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-[3.25rem]">
+              <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.92] tracking-[-0.055em] text-ink">
                 I build Android apps,{" "}
                 <span className="text-ink-soft">
                   system UI &amp; on-device ML.
@@ -108,8 +109,8 @@ export default async function Home() {
               </h1>
             </div>
 
-            {/* Prominent studio portrait — 112px mobile / 176px desktop */}
-            <div className="grid size-28 shrink-0 place-items-center overflow-hidden rounded-[26px] border border-outline-strong bg-panel font-display text-2xl font-bold text-ink shadow-[0_14px_34px_-14px_rgba(20,20,20,0.28)] sm:size-44 sm:rounded-[32px]">
+            {/* Prominent genuine portrait — 128px mobile / 192px desktop */}
+            <div className="grid size-32 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-outline-strong bg-panel font-display text-2xl font-bold text-ink shadow-[0_18px_40px_-16px_rgba(20,20,20,0.3)] sm:size-40 lg:size-48 lg:rounded-[34px]">
               {site.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -123,13 +124,16 @@ export default async function Home() {
             </div>
           </div>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            3+ years in production Kotlin — shipping PrimeOS system apps by day,
-            building cross-platform KMP &amp; ML side projects by night, and
-            updating this site straight from my own Android app.
-          </p>
-
-          <ContactLinks />
+          <div className="mt-8 grid grid-cols-1 gap-6 border-t border-outline pt-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+              3+ years in production Kotlin — shipping PrimeOS system apps by
+              day, building cross-platform KMP &amp; ML side projects by night,
+              and updating this site straight from my own Android app.
+            </p>
+            <div className="lg:flex lg:justify-end">
+              <ContactLinks />
+            </div>
+          </div>
         </Reveal>
 
         {/* 2. LIVE NOW STATUS */}
@@ -137,141 +141,95 @@ export default async function Home() {
           <QuickSettings now={now} />
         </Reveal>
 
-        {/* 3. CURRENTLY BUILDING + ANDROID PROJECTS */}
-        <Reveal delay={0.12}>
+        {/* 3. SELECTED WORK — STICKY-STACKING EDITORIAL DECK */}
+        <Reveal delay={0.1}>
           <section aria-labelledby="projects">
-            <div className="mb-5 flex items-baseline justify-between gap-4">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <h2
                 id="projects"
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+                className="font-display text-[clamp(2.4rem,5.2vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-ink"
               >
-                Things I&apos;m building.{" "}
-                <span className="text-ink-soft">Apps &amp; lab.</span>
+                Selected work
+                <sup className="ml-1.5 font-mono text-[0.3em] font-medium text-ink-muted">
+                  (04)
+                </sup>
               </h2>
-              <Link
-                href="/lab"
-                className="text-xs font-medium text-brand hover:underline"
-              >
-                Open full Lab
-              </Link>
-            </div>
-
-            <PhonePreview />
-
-            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {projects.map((p) => (
+              <div className="flex flex-col items-start gap-2 sm:items-end">
+                <p className="max-w-xs text-sm text-ink-muted sm:text-right">
+                  Android apps, KMP tools, and live lab experiments — built end
+                  to end.
+                </p>
                 <Link
-                  key={p.slug}
-                  href={`/projects/${p.slug}`}
-                  className="pressable group block h-full"
+                  href="/lab"
+                  className="inline-flex items-center gap-1 font-mono text-xs font-medium text-brand hover:underline"
                 >
-                  <SpotlightCard className="flex h-full flex-col justify-between p-5">
-                    <div>
-                      <div className="flex items-baseline justify-between gap-3">
-                        <h3 className="inline-flex items-center gap-1 font-display text-base font-semibold text-ink">
-                          <span>{p.title}</span>
-                          <ArrowUpRight
-                            size={15}
-                            aria-hidden
-                            className="text-ink-muted transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
-                          />
-                        </h3>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline bg-panel-elevated px-2.5 py-0.5 text-[11px] capitalize text-ink-muted">
-                          <span
-                            aria-hidden
-                            className={`size-1.5 rounded-full ${
-                              p.status === "building"
-                                ? "bg-live"
-                                : "bg-ink-muted"
-                            }`}
-                          />
-                          {p.status}
-                        </span>
-                      </div>
-                      {p.summary && (
-                        <p className="mt-2.5 text-xs leading-relaxed text-ink-muted">
-                          {p.summary}
-                        </p>
-                      )}
-                    </div>
-
-                    {p.stack.length > 0 && (
-                      <ul className="mt-4 flex flex-wrap gap-1.5">
-                        {p.stack.slice(0, 3).map((tech) => (
-                          <li
-                            key={tech}
-                            className="rounded-md border border-outline bg-panel-elevated px-2 py-0.5 font-mono text-[10px] text-ink-muted"
-                          >
-                            {tech}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </SpotlightCard>
+                  <span>Open full Lab</span>
+                  <ArrowUpRight size={13} />
                 </Link>
-              ))}
+              </div>
             </div>
+
+            <ProjectDeck projects={projects} />
           </section>
         </Reveal>
 
-        {/* 5. EXPERIENCE & PRIMEOS WORK */}
-        <Reveal delay={0.14}>
+        {/* 4. EXPERIENCE & PRIMEOS SYSTEM APPS */}
+        <Reveal delay={0.12}>
           <section aria-labelledby="experience">
-            <div className="mb-5 flex items-baseline justify-between gap-4">
+            <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <h2
                 id="experience"
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+                className="font-display text-[clamp(2.4rem,5.2vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-ink"
               >
-                Experience.{" "}
-                <span className="text-ink-soft">Where I&apos;ve shipped.</span>
+                Experience
+                <sup className="ml-1.5 font-mono text-[0.3em] font-medium text-ink-muted">
+                  (03)
+                </sup>
               </h2>
               <Link
                 href="/about"
-                className="text-xs font-medium text-brand hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-xs font-medium text-brand hover:underline"
               >
-                Full story
+                <span>Full story &amp; skills</span>
+                <ArrowUpRight size={13} />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {primeOsAreas.map(({ Icon, title, desc }) => (
-                <SpotlightCard key={title} className="p-4">
-                  <div className="flex gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-outline bg-panel-elevated text-ink">
-                      <Icon size={16} aria-hidden />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-display text-sm font-semibold text-ink">
-                        {title}
-                      </p>
-                      <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                        {desc}
-                      </p>
-                    </div>
-                  </div>
+                <SpotlightCard key={title} className="p-5">
+                  <span className="grid size-10 place-items-center rounded-xl border border-outline bg-panel-elevated text-ink">
+                    <Icon size={17} aria-hidden />
+                  </span>
+                  <p className="mt-4 font-display text-base font-semibold text-ink">
+                    {title}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
+                    {desc}
+                  </p>
                 </SpotlightCard>
               ))}
             </div>
 
-            <ol className="mt-8 space-y-6 border-l border-outline pl-5">
-              {experience.map((job) => (
-                <li key={`${job.org}-${job.role}`} className="relative">
-                  <span
-                    aria-hidden
-                    className="absolute -left-[25px] top-1.5 size-2 rounded-full bg-brand ring-4 ring-surface"
-                  />
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                    <h3 className="text-sm font-semibold text-ink">
-                      {job.role}{" "}
-                      <span className="font-normal text-ink-muted">
-                        · {job.org}
-                      </span>
+            <ol className="mt-10 divide-y divide-outline border-y border-outline">
+              {experience.map((job, idx) => (
+                <li
+                  key={`${job.org}-${job.role}`}
+                  className="grid grid-cols-1 gap-3 py-6 sm:grid-cols-[90px_1fr_1.4fr] sm:items-baseline"
+                >
+                  <span className="font-mono text-xs text-ink-muted">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-semibold text-ink">
+                      {job.role}
                     </h3>
-                    <span className="font-mono text-xs tabular-nums text-ink-muted">
-                      {job.period}
-                    </span>
+                    <p className="mt-0.5 text-sm text-ink-muted">
+                      {job.org} ·{" "}
+                      <span className="font-mono text-xs">{job.period}</span>
+                    </p>
                   </div>
-                  <p className="mt-1 max-w-prose text-sm leading-relaxed text-ink-muted">
+                  <p className="text-sm leading-relaxed text-ink-muted">
                     {job.note}
                   </p>
                 </li>
@@ -280,35 +238,38 @@ export default async function Home() {
           </section>
         </Reveal>
 
-        {/* 6. LATEST WRITING */}
-        <Reveal delay={0.16}>
+        {/* 5. LATEST WRITING */}
+        <Reveal delay={0.14}>
           <section aria-labelledby="writing">
-            <div className="mb-4 flex items-baseline justify-between gap-4">
+            <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <h2
                 id="writing"
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
+                className="font-display text-[clamp(2.4rem,5.2vw,4.5rem)] font-semibold leading-[0.92] tracking-[-0.05em] text-ink"
               >
-                Writing.{" "}
-                <span className="text-ink-soft">Tech notes I write.</span>
+                Writing
+                <sup className="ml-1.5 font-mono text-[0.3em] font-medium text-ink-muted">
+                  ({String(allWriting.length).padStart(2, "0")})
+                </sup>
               </h2>
               <Link
                 href="/writing"
-                className="text-xs font-medium text-brand hover:underline"
+                className="inline-flex items-center gap-1 font-mono text-xs font-medium text-brand hover:underline"
               >
-                All {allWriting.length} posts
+                <span>All {allWriting.length} articles</span>
+                <ArrowUpRight size={13} />
               </Link>
             </div>
 
             <ul className="divide-y divide-outline border-y border-outline">
               {latestWriting.map((a) => {
                 const inner = (
-                  <div className="group -mx-3 rounded-xl px-3 py-4 transition-colors hover:bg-panel">
-                    <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-                      <h3 className="inline-flex items-center gap-1.5 text-sm font-medium text-ink sm:text-base">
+                  <div className="group -mx-3 rounded-2xl px-3 py-5 transition-colors hover:bg-panel">
+                    <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+                      <h3 className="inline-flex items-center gap-2 font-display text-lg font-semibold tracking-[-0.02em] text-ink sm:text-xl">
                         <span>{a.title}</span>
                         {a.kind === "medium" && (
                           <ArrowUpRight
-                            size={14}
+                            size={16}
                             aria-hidden
                             className="shrink-0 text-ink-muted transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
                           />
@@ -322,7 +283,7 @@ export default async function Home() {
                       </time>
                     </div>
                     {a.excerpt && (
-                      <p className="mt-1 max-w-prose text-xs leading-relaxed text-ink-muted sm:text-sm">
+                      <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink-muted">
                         {a.excerpt}
                       </p>
                     )}
@@ -352,8 +313,8 @@ export default async function Home() {
           </section>
         </Reveal>
 
-        {/* 7. OFF THE CLOCK / TABLE TENNIS & HOBBIES */}
-        <Reveal delay={0.18}>
+        {/* 6. OFF THE CLOCK / TABLE TENNIS & HOBBIES */}
+        <Reveal delay={0.16}>
           <OffTheClock />
         </Reveal>
       </main>
