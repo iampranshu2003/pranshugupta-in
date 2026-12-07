@@ -79,22 +79,20 @@ export default async function Home() {
       <main className="space-y-24 sm:space-y-32">
         {/* 1. OVERSIZED EDITORIAL HERO */}
         <Reveal immediate delay={0.02} className="pt-10 sm:pt-16">
-          <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <div className="min-w-0 flex-1">
-              <p className="font-hand text-2xl leading-none text-brand sm:text-3xl">
-                Hi, I&apos;m Pranshu — SDE 1 at Primebook
-              </p>
+          <p className="font-hand text-2xl leading-none text-brand sm:text-3xl">
+            Hi, I&apos;m Pranshu — SDE 1 at Primebook
+          </p>
 
-              <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-ink">
-                <MaskLine delay={0.05}>I build Android apps,</MaskLine>
-                <MaskLine delay={0.14} className="text-ink-soft">
-                  system UI &amp; on-device ML.
-                </MaskLine>
-              </h1>
-            </div>
+          <div className="mt-5 flex flex-col-reverse gap-6 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <h1 className="min-w-0 flex-1 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-ink">
+              <MaskLine delay={0.05}>I build Android apps,</MaskLine>
+              <MaskLine delay={0.14} className="text-ink-soft">
+                system UI &amp; on-device ML.
+              </MaskLine>
+            </h1>
 
-            {/* Prominent genuine portrait — 128px mobile / 192px desktop */}
-            <div className="grid size-32 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-outline-strong bg-panel font-display text-2xl font-bold text-ink shadow-[0_18px_40px_-16px_rgba(20,20,20,0.3)] sm:size-40 lg:size-48 lg:rounded-[34px]">
+            {/* Prominent portrait — height matched & vertically aligned with the H1 */}
+            <div className="grid size-32 shrink-0 place-items-center overflow-hidden rounded-[28px] border border-outline-strong bg-panel font-display text-2xl font-bold text-ink shadow-[0_18px_40px_-16px_rgba(20,20,20,0.3)] sm:size-40 lg:size-44 lg:rounded-[32px]">
               {site.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
