@@ -81,8 +81,8 @@ export default async function Home() {
         {/* 1. HERO */}
         <Reveal delay={0.02} className="pt-10 sm:pt-14">
           <div className="flex flex-wrap items-center gap-3">
-            {/* Avatar placeholder — drop public/avatar.jpg and set site.avatarUrl */}
-            <div className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-outline bg-panel font-display text-sm font-bold text-ink">
+            {/* Avatar — public/avatar.jpg */}
+            <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full border border-outline-strong bg-panel font-display text-sm font-bold text-ink shadow-[0_4px_14px_-4px_rgba(20,20,20,0.18)]">
               {site.avatarUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
