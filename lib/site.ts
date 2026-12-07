@@ -16,8 +16,8 @@ export const site = {
   resumeUrl: null as string | null,
   // Replace null with your MP4 (Supabase media bucket) or YouTube/Loom embed URL
   videoResumeUrl: null as string | null,
-  // Natural window-light editorial portrait avatar (cache-busted URL)
-  avatarUrl: "/avatar.jpg?v=4" as string | null,
+  // Studio-polished portrait avatar (cache-busted URL)
+  avatarUrl: "/avatar.jpg?v=5" as string | null,
   copyrightYear: 2026,
   nav: [
     { href: "/now", label: "Now" },
