@@ -8,7 +8,6 @@ import { QuickSettings } from "@/components/quick-settings";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { ContactLinks } from "@/components/contact-links";
-import { VideoResumeCard } from "@/components/video-resume-card";
 import { PhonePreview } from "@/components/phone-preview";
 import { OffTheClock } from "@/components/off-the-clock";
 import { Reveal, SpotlightCard } from "@/components/motion-primitives";
@@ -138,23 +137,7 @@ export default async function Home() {
           <QuickSettings now={now} />
         </Reveal>
 
-        {/* 3. VIDEO RESUME + PDF RESUME */}
-        <Reveal delay={0.1}>
-          <section aria-labelledby="intro-video">
-            <div className="mb-5 flex items-baseline justify-between gap-4">
-              <h2
-                id="intro-video"
-                className="font-display text-2xl font-semibold tracking-[-0.02em] text-ink sm:text-3xl"
-              >
-                Quick intro.{" "}
-                <span className="text-ink-soft">Video &amp; resume.</span>
-              </h2>
-            </div>
-            <VideoResumeCard />
-          </section>
-        </Reveal>
-
-        {/* 4. CURRENTLY BUILDING + ANDROID PROJECTS */}
+        {/* 3. CURRENTLY BUILDING + ANDROID PROJECTS */}
         <Reveal delay={0.12}>
           <section aria-labelledby="projects">
             <div className="mb-5 flex items-baseline justify-between gap-4">
