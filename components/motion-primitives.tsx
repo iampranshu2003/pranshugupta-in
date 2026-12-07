@@ -32,9 +32,9 @@ export function Reveal({
   if (immediate) {
     return (
       <motion.div
-        initial={{ opacity: 0, y: 14, filter: "blur(4px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        transition={{ duration: 0.52, delay, ease: EASE }}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.42, delay, ease: EASE }}
         className={className}
       >
         {children}
@@ -42,12 +42,14 @@ export function Reveal({
     );
   }
 
+  // Never hide scrolled sections at opacity: 0 (avoids blank gaps on fast scroll).
+  // Content stays immediately visible and smoothly settles upward as it enters view.
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: EASE }}
+      initial={{ y: 16 }}
+      whileInView={{ y: 0 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px 100px 0px" }}
+      transition={{ duration: 0.45, ease: EASE }}
       className={className}
     >
       {children}
