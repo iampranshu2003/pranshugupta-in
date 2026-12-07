@@ -14,12 +14,20 @@ const dateFmt = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
 });
 
-export function QuickSettings({ now }: { now: Now }) {
+export function QuickSettings({
+  now,
+  hideLocation = false,
+}: {
+  now: Now;
+  hideLocation?: boolean;
+}) {
   const tiles = [
     { label: "Building", value: now.building, Icon: Hammer },
     { label: "Studying", value: now.studying, Icon: BookOpen },
     { label: "Reading", value: now.reading, Icon: Library },
-    { label: "Based in", value: now.location_city, Icon: MapPin },
+    ...(hideLocation
+      ? []
+      : [{ label: "Based in", value: now.location_city, Icon: MapPin }]),
   ].filter((t) => t.value);
 
   return (

@@ -81,25 +81,9 @@ export default async function Home() {
         <Reveal immediate delay={0.02} className="pt-10 sm:pt-16">
           <div className="flex flex-col-reverse gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <p className="font-hand text-2xl leading-none text-brand sm:text-3xl">
-                  Hi, I&apos;m Pranshu — SDE 1 at Primebook
-                </p>
-                <Link
-                  href="/now"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3 py-1 font-mono text-[11px] text-ink-muted hover:border-outline-strong hover:text-ink"
-                >
-                  <span className="relative flex size-1.5">
-                    <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-live" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-live" />
-                  </span>
-                  <span>
-                    {now.location_city
-                      ? `Based in ${now.location_city}`
-                      : "New Delhi"}
-                  </span>
-                </Link>
-              </div>
+              <p className="font-hand text-2xl leading-none text-brand sm:text-3xl">
+                Hi, I&apos;m Pranshu — SDE 1 at Primebook
+              </p>
 
               <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,5.75rem)] font-semibold leading-[0.94] tracking-[-0.055em] text-ink">
                 <MaskLine delay={0.05}>I build Android apps,</MaskLine>
@@ -136,7 +120,7 @@ export default async function Home() {
 
         {/* 2. LIVE NOW STATUS */}
         <Reveal delay={0.07}>
-          <QuickSettings now={now} />
+          <QuickSettings now={now} hideLocation />
         </Reveal>
 
         {/* 3. SELECTED WORK — STICKY-STACKING EDITORIAL DECK */}
