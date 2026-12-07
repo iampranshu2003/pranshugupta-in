@@ -21,6 +21,8 @@ const mono = JetBrains_Mono({
 });
 const hand = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.pranshugupta.in"),
   title: "Pranshu Gupta — Android & System-App Developer",
@@ -56,8 +58,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${display.variable} ${sans.variable} ${serif.variable} ${mono.variable} ${hand.variable}`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="bg-surface font-sans text-ink antialiased">
         {children}
         <Analytics />

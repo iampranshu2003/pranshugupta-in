@@ -33,7 +33,7 @@ export function ContactLinks() {
         type="button"
         onClick={copyEmail}
         aria-label="Copy email address"
-        className="pressable inline-flex items-center gap-1.5 rounded-full border border-outline bg-white px-3.5 py-2 text-sm text-ink-muted hover:border-outline-strong hover:text-ink"
+        className="pressable inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel-elevated px-3.5 py-2 text-sm text-ink-muted hover:border-outline-strong hover:text-ink"
       >
         {copied ? (
           <>
@@ -54,7 +54,7 @@ export function ContactLinks() {
           href={l.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-white px-3.5 py-2 text-sm font-medium text-ink-muted hover:border-outline-strong hover:text-ink"
+          className="pressable group inline-flex items-center gap-1 rounded-full border border-outline bg-panel-elevated px-3.5 py-2 text-sm font-medium text-ink-muted hover:border-outline-strong hover:text-ink"
         >
           <span>{l.label}</span>
           <ArrowUpRight

@@ -45,7 +45,7 @@ export function OffTheClock() {
           className={`pressable inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
             tidy
               ? "border-brand bg-brand text-white"
-              : "border-outline bg-white text-ink hover:border-outline-strong"
+              : "border-outline bg-panel-elevated text-ink hover:border-outline-strong"
           }`}
         >
           <LayoutGrid size={13} />
@@ -54,7 +54,7 @@ export function OffTheClock() {
       </div>
 
       {/* Interactive Table Tennis mini-rally */}
-      <div className="mt-6 rounded-2xl border border-outline bg-white p-4">
+      <div className="mt-6 rounded-2xl border border-outline bg-panel-elevated p-4">
         <div className="flex items-center justify-between text-xs">
           <span className="font-medium text-ink">
             🏓 Tap the table to rally
@@ -124,7 +124,7 @@ export function OffTheClock() {
               y: tidy ? 0 : chip.tilt * 1.5,
             }}
             transition={{ type: "spring", stiffness: 360, damping: 26 }}
-            className="inline-flex items-center rounded-full border border-outline bg-white px-3.5 py-2 text-xs font-medium text-ink shadow-[0_2px_8px_-4px_rgba(20,20,20,0.08)]"
+            className="inline-flex items-center rounded-full border border-outline bg-panel-elevated px-3.5 py-2 text-xs font-medium text-ink shadow-[0_2px_8px_-4px_rgba(20,20,20,0.08)]"
           >
             {chip.label}
           </motion.span>

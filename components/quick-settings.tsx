@@ -46,7 +46,7 @@ export function QuickSettings({ now }: { now: Now }) {
           return (
             <div
               key={label}
-              className={`flex items-center gap-3 rounded-2xl border border-outline bg-white px-3.5 py-3 ${
+              className={`flex items-center gap-3 rounded-2xl border border-outline bg-panel-elevated px-3.5 py-3 ${
                 spanFull ? "sm:col-span-2" : ""
               }`}
             >

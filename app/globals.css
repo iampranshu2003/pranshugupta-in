@@ -16,8 +16,47 @@
   --on-brand: #ffffff;
   --live: #16a34a;
   --spotlight: rgba(31, 61, 255, 0.05);
-  --inner-highlight: rgba(255, 255, 255, 0.9);
   color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface: #0b0b0e;
+    --panel: #141419;
+    --panel-elevated: #1c1c23;
+    --tile: #23232c;
+    --ink: #f4f4f5;
+    --ink-muted: #9a9aa3;
+    --ink-soft: #71717a;
+    --outline: rgba(255, 255, 255, 0.09);
+    --outline-strong: rgba(255, 255, 255, 0.18);
+    --primary: #f4f4f5;
+    --on-primary: #0b0b0e;
+    --brand: #3b5bff;
+    --on-brand: #ffffff;
+    --live: #22c55e;
+    --spotlight: rgba(59, 91, 255, 0.12);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface: #0b0b0e;
+  --panel: #141419;
+  --panel-elevated: #1c1c23;
+  --tile: #23232c;
+  --ink: #f4f4f5;
+  --ink-muted: #9a9aa3;
+  --ink-soft: #71717a;
+  --outline: rgba(255, 255, 255, 0.09);
+  --outline-strong: rgba(255, 255, 255, 0.18);
+  --primary: #f4f4f5;
+  --on-primary: #0b0b0e;
+  --brand: #3b5bff;
+  --on-brand: #ffffff;
+  --live: #22c55e;
+  --spotlight: rgba(59, 91, 255, 0.12);
+  color-scheme: dark;
 }
 
 @theme inline {
@@ -50,6 +89,7 @@ body {
   background-color: var(--surface);
   color: var(--ink);
   min-height: 100vh;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 ::selection {
@@ -140,6 +180,21 @@ body {
   }
 }
 
+/* Shiki dual-theme support under OS dark OR manual data-theme="dark" */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .shiki,
+  :root:not([data-theme="light"]) .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+:root[data-theme="dark"] .shiki,
+:root[data-theme="dark"] .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
 /* Long-form article & markdown typography */
 .prose-article {
   color: var(--ink);
@@ -170,7 +225,7 @@ body {
 .prose-article a {
   color: var(--brand);
   text-decoration: underline;
-  text-decoration-color: rgba(31, 61, 255, 0.35);
+  text-decoration-color: rgba(59, 91, 255, 0.4);
   text-underline-offset: 4px;
   transition: text-decoration-color 150ms ease;
 }

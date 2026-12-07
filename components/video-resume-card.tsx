@@ -63,10 +63,10 @@ export function VideoResumeCard() {
         <div className="flex flex-col justify-between rounded-[24px] border border-outline bg-panel p-6 md:col-span-2">
           <div>
             <div className="flex items-center justify-between">
-              <span className="grid size-10 place-items-center rounded-xl border border-outline bg-white text-ink">
+              <span className="grid size-10 place-items-center rounded-xl border border-outline bg-panel-elevated text-ink">
                 <FileText size={18} />
               </span>
-              <span className="rounded-full border border-outline bg-white px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
+              <span className="rounded-full border border-outline bg-panel-elevated px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
                 PDF
               </span>
             </div>
@@ -86,7 +86,7 @@ export function VideoResumeCard() {
                 href={site.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pressable inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
+                className="pressable inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary hover:opacity-90"
               >
                 Download PDF
               </a>
@@ -95,7 +95,7 @@ export function VideoResumeCard() {
                 <button
                   type="button"
                   onClick={() => setResumeHint((v) => !v)}
-                  className="pressable inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
+                  className="pressable inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-on-primary hover:opacity-90"
                 >
                   Download PDF
                 </button>
@@ -126,7 +126,7 @@ export function VideoResumeCard() {
               exit={{ opacity: 0, scale: 0.97 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-[24px] border border-outline bg-white shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-[24px] border border-outline bg-panel-elevated shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-outline px-5 py-3.5">
                 <span className="font-display text-sm font-semibold text-ink">

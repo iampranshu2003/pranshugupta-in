@@ -79,29 +79,15 @@ export default async function Home() {
 
       <main className="space-y-20 sm:space-y-24">
         {/* 1. HERO */}
-        <Reveal delay={0.02} className="pt-10 sm:pt-14">
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Avatar — public/avatar.jpg */}
-            <div className="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full border border-outline-strong bg-panel font-display text-sm font-bold text-ink shadow-[0_4px_14px_-4px_rgba(20,20,20,0.18)]">
-              {site.avatarUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={site.avatarUrl}
-                  alt={site.name}
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                site.shortName
-              )}
-            </div>
-
-            <div>
-              <p className="font-hand text-xl leading-none text-brand">
+        <Reveal delay={0.02} className="pt-8 sm:pt-14">
+          <div className="flex flex-col-reverse gap-7 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+            <div className="min-w-0 flex-1">
+              <p className="font-hand text-2xl leading-none text-brand">
                 Hi, I&apos;m Pranshu — SDE 1 at Primebook
               </p>
               <Link
                 href="/now"
-                className="mt-1 inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-ink"
+                className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel px-3 py-1 text-xs text-ink-muted hover:border-outline-strong hover:text-ink"
               >
                 <span className="relative flex size-1.5">
                   <span className="live-ping absolute inline-flex h-full w-full rounded-full bg-live" />
@@ -114,17 +100,31 @@ export default async function Home() {
                   {now.building ? ` · Building ${now.building}` : ""}
                 </span>
               </Link>
+
+              <h1 className="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-[3.25rem]">
+                I build Android apps,{" "}
+                <span className="text-ink-soft">
+                  system UI &amp; on-device ML.
+                </span>
+              </h1>
+            </div>
+
+            {/* Prominent studio portrait — 112px mobile / 176px desktop */}
+            <div className="grid size-28 shrink-0 place-items-center overflow-hidden rounded-[26px] border border-outline-strong bg-panel font-display text-2xl font-bold text-ink shadow-[0_14px_34px_-14px_rgba(20,20,20,0.28)] sm:size-44 sm:rounded-[32px]">
+              {site.avatarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={site.avatarUrl}
+                  alt={site.name}
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                site.shortName
+              )}
             </div>
           </div>
 
-          <h1 className="mt-7 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-6xl">
-            I build Android apps,{" "}
-            <span className="text-ink-soft">
-              system UI &amp; on-device ML.
-            </span>
-          </h1>
-
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
             3+ years in production Kotlin — shipping PrimeOS system apps by day,
             building cross-platform KMP &amp; ML side projects by night, and
             updating this site straight from my own Android app.
@@ -193,7 +193,7 @@ export default async function Home() {
                             className="text-ink-muted transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
                           />
                         </h3>
-                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline bg-white px-2.5 py-0.5 text-[11px] capitalize text-ink-muted">
+                        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-outline bg-panel-elevated px-2.5 py-0.5 text-[11px] capitalize text-ink-muted">
                           <span
                             aria-hidden
                             className={`size-1.5 rounded-full ${
@@ -217,7 +217,7 @@ export default async function Home() {
                         {p.stack.slice(0, 3).map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-md border border-outline bg-white px-2 py-0.5 font-mono text-[10px] text-ink-muted"
+                            className="rounded-md border border-outline bg-panel-elevated px-2 py-0.5 font-mono text-[10px] text-ink-muted"
                           >
                             {tech}
                           </li>
@@ -254,7 +254,7 @@ export default async function Home() {
               {primeOsAreas.map(({ Icon, title, desc }) => (
                 <SpotlightCard key={title} className="p-4">
                   <div className="flex gap-3">
-                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-outline bg-white text-ink">
+                    <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-outline bg-panel-elevated text-ink">
                       <Icon size={16} aria-hidden />
                     </span>
                     <div className="min-w-0">

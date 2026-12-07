@@ -41,12 +41,12 @@ export function PhonePreview() {
       <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
         {/* Left copy + switcher */}
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-white px-3 py-1 font-mono text-[11px] text-ink-muted">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-panel-elevated px-3 py-1 font-mono text-[11px] text-ink-muted">
             <Smartphone size={12} />
             <span>Currently building</span>
           </span>
 
-          <div className="mt-4 inline-flex rounded-full border border-outline bg-white p-1">
+          <div className="mt-4 inline-flex rounded-full border border-outline bg-panel-elevated p-1">
             {(["airsplit", "protein"] as const).map((id) => (
               <button
                 key={id}
@@ -54,7 +54,7 @@ export function PhonePreview() {
                 onClick={() => setActive(id)}
                 className={`pressable rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   active === id
-                    ? "bg-ink text-white"
+                    ? "bg-primary text-on-primary"
                     : "text-ink-muted hover:text-ink"
                 }`}
               >
@@ -74,7 +74,7 @@ export function PhonePreview() {
             {app.stack.map((tech) => (
               <li
                 key={tech}
-                className="rounded-md border border-outline bg-white px-2.5 py-1 font-mono text-[11px] text-ink-muted"
+                className="rounded-md border border-outline bg-panel-elevated px-2.5 py-1 font-mono text-[11px] text-ink-muted"
               >
                 {tech}
               </li>
@@ -84,7 +84,7 @@ export function PhonePreview() {
 
         {/* Right Android phone frame preview */}
         <div className="flex justify-center">
-          <div className="w-full max-w-[270px] rounded-[34px] border-[6px] border-[#141414] bg-white p-4 shadow-[0_20px_50px_-20px_rgba(20,20,20,0.3)]">
+          <div className="w-full max-w-[270px] rounded-[34px] border-[6px] border-[#1f1f26] bg-panel-elevated p-4 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.45)]">
             {/* Minimal camera punch-hole */}
             <div className="mx-auto mb-3 h-2.5 w-2.5 rounded-full bg-[#141414]" />
 
